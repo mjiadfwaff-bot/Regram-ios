@@ -79,6 +79,7 @@
 @property (nonatomic) NSData * _Nullable tcpPayloadPrefix;
 @property (nonatomic) NSDictionary * _Nullable datacenterAddressOverrides;
 @property (nonatomic) NSString * _Nullable accessHostOverride;
+@property (nonatomic, copy) NSArray<NSString *> * _Nullable customPublicKeys; // MARK: Regram — custom RSA PEM public keys for self-hosted gramsrv nodes.
 
 @property (nonatomic, strong, readonly) MTSocksProxySettings * _Nullable socksProxySettings;
 @property (nonatomic, strong, readonly) MTNetworkSettings * _Nullable networkSettings;

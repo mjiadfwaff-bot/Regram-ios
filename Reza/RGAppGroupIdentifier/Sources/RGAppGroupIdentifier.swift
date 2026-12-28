@@ -483,3 +483,31 @@ private func rgRecordResolvedContainer(_ value: String) {
     }
     defaults.set(value, forKey: key)
 }
+
+// MARK: Regram — MixLink multi-cluster isolated data directory routing shared across main app and all extensions.
+public let rgMixLinkActiveClusterDefaultsKey = "mixlink_active_cluster_id"
+
+public func rgMixLinkDataDirectoryName(forClusterId clusterId: String) -> String {
+    let trimmed = clusterId.trimmingCharacters(in: .whitespacesAndNewlines)
+    if trimmed.isEmpty || trimmed == "official" {
+        return "telegram-data"
+    }
+    let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_")
+    var sanitized = String(trimmed.unicodeScalars.map { allowed.contains($0) ? Character($0) : "-" })
+    while sanitized.contains("--") {
+        sanitized = sanitized.replacingOccurrences(of: "--", with: "-")
+    }
+    sanitized = sanitized.trimmingCharacters(in: CharacterSet(charactersIn: "-_"))
+    if sanitized.isEmpty {
+        sanitized = "custom"
+    } else if sanitized.count > 48 {
+        sanitized = String(sanitized.prefix(48))
+    }
+    return "mixlink-data-\(sanitized)"
+}
+
+public func rgActiveTelegramDataRootPath(_ appGroupPath: String, userDefaults: UserDefaults? = nil) -> String {
+    let defaults = userDefaults ?? rgSharedUserDefaults()
+    let clusterId = defaults?.string(forKey: rgMixLinkActiveClusterDefaultsKey) ?? "official"
+    return appGroupPath + "/" + rgMixLinkDataDirectoryName(forClusterId: clusterId)
+}

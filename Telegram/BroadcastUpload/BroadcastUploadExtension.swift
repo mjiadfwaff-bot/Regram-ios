@@ -12,7 +12,8 @@ import AVFoundation
 import RGAppGroupIdentifier
 
 private func rootPathForBasePath(_ appGroupPath: String) -> String {
-    return appGroupPath + "/telegram-data"
+    // MARK: Regram — route to the active MixLink cluster data container.
+    return rgActiveTelegramDataRootPath(appGroupPath)
 }
 
 private protocol BroadcastUploadImpl: AnyObject {

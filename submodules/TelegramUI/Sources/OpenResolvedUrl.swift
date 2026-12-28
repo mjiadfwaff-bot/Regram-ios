@@ -1274,7 +1274,8 @@ func openResolvedUrlImpl(
         case let .shareStory(sessionId):
             dismissInput()
         
-            let rootPath = context.sharedContext.applicationBindings.containerPath + "/telegram-data"
+            // MARK: Regram — route to the active MixLink cluster data container.
+            let rootPath = rootPathForBasePath(context.sharedContext.applicationBindings.containerPath)
             let storiesPath = rootPath + "/share/stories/\(sessionId)"
         
             var filePaths: [String] = []

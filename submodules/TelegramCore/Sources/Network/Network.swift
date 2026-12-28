@@ -1,5 +1,6 @@
 // MARK: Regram
 import RGSimpleSettings
+import MixLinkConfig
 
 import Foundation
 import WebProxyTransport
@@ -598,6 +599,26 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
             apiEnvironment.rgDoHEndpoint = policy.effectiveEndpoint
             apiEnvironment.rgIPVersionPreference = policy.ipVersion.rawValue
             apiEnvironment.rgDisableBackupAddressDiscovery = policy.disableBackupAddresses
+
+            // MARK: Regram — Apply active MixLink self-hosted gramsrv node overrides when selected.
+            let mixLinkSnapshot = MixLinkConfigStore.activeSnapshotSync()
+            let mixLinkCustomDcMap = mixLinkSnapshot.isCustomGramsrvNode ? mixLinkSnapshot.node.resolvedDatacenterMap() : [:]
+            if mixLinkSnapshot.isCustomGramsrvNode {
+                if let customApiId = mixLinkSnapshot.node.apiId, customApiId > 0 {
+                    apiEnvironment.apiId = customApiId
+                }
+                if !mixLinkSnapshot.node.rsaPublicKeysPem.isEmpty {
+                    apiEnvironment.customPublicKeys = mixLinkSnapshot.node.rsaPublicKeysPem
+                }
+                if !mixLinkCustomDcMap.isEmpty {
+                    var overrides: [NSNumber: MTDatacenterAddress] = [:]
+                    for (dcId, ep) in mixLinkCustomDcMap {
+                        overrides[NSNumber(value: dcId)] = MTDatacenterAddress(ip: ep.host, port: ep.port, preferForMedia: false, restrictToTcp: false, cdn: false, preferForProxy: false, secret: nil)
+                    }
+                    apiEnvironment.datacenterAddressOverrides = overrides
+                }
+                apiEnvironment.rgDisableBackupAddressDiscovery = true
+            }
             
             var appDataUpdatedImpl: ((Data?) -> Void)?
             let syncValue = Atomic<Data?>(value: nil)
@@ -651,26 +672,33 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
                 }
             }
             
-            let seedAddressList: [Int: [String]]
-            
-            if testingEnvironment {
-                seedAddressList = [
-                    1: ["149.154.175.10"],
-                    2: ["149.154.167.40"],
-                    3: ["149.154.175.117"]
-                ]
+            // MARK: Regram — Seed custom gramsrv endpoints instead of official Telegram IPs when active.
+            if !mixLinkCustomDcMap.isEmpty {
+                for (id, ep) in mixLinkCustomDcMap {
+                    context.setSeedAddressSetForDatacenterWithId(id, seedAddressSet: MTDatacenterAddressSet(addressList: [MTDatacenterAddress(ip: ep.host, port: ep.port, preferForMedia: false, restrictToTcp: false, cdn: false, preferForProxy: false, secret: nil)]))
+                }
             } else {
-                seedAddressList = [
-                    1: ["149.154.175.50", "2001:b28:f23d:f001::a"],
-                    2: ["149.154.167.50", "95.161.76.100", "2001:67c:4e8:f002::a"],
-                    3: ["149.154.175.100", "2001:b28:f23d:f003::a"],
-                    4: ["149.154.167.91", "2001:67c:4e8:f004::a"],
-                    5: ["149.154.171.5", "2001:b28:f23f:f005::a"]
-                ]
-            }
-            
-            for (id, ips) in seedAddressList {
-                context.setSeedAddressSetForDatacenterWithId(id, seedAddressSet: MTDatacenterAddressSet(addressList: ips.map { MTDatacenterAddress(ip: $0, port: 443, preferForMedia: false, restrictToTcp: false, cdn: false, preferForProxy: false, secret: nil) }))
+                let seedAddressList: [Int: [String]]
+                
+                if testingEnvironment {
+                    seedAddressList = [
+                        1: ["149.154.175.10"],
+                        2: ["149.154.167.40"],
+                        3: ["149.154.175.117"]
+                    ]
+                } else {
+                    seedAddressList = [
+                        1: ["149.154.175.50", "2001:b28:f23d:f001::a"],
+                        2: ["149.154.167.50", "95.161.76.100", "2001:67c:4e8:f002::a"],
+                        3: ["149.154.175.100", "2001:b28:f23d:f003::a"],
+                        4: ["149.154.167.91", "2001:67c:4e8:f004::a"],
+                        5: ["149.154.171.5", "2001:b28:f23f:f005::a"]
+                    ]
+                }
+                
+                for (id, ips) in seedAddressList {
+                    context.setSeedAddressSetForDatacenterWithId(id, seedAddressSet: MTDatacenterAddressSet(addressList: ips.map { MTDatacenterAddress(ip: $0, port: 443, preferForMedia: false, restrictToTcp: false, cdn: false, preferForProxy: false, secret: nil) }))
+                }
             }
             
             context.keychain = keychain
@@ -701,7 +729,9 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
             #endif
             
             if !supplementary {
-                context.setDiscoverBackupAddressListSignal(MTBackupAddressSignals.fetchBackupIps(testingEnvironment, currentContext: context, additionalSource: wrappedAdditionalSource, phoneNumber: phoneNumber, mainDatacenterId: datacenterId))
+                if !mixLinkSnapshot.isCustomGramsrvNode {
+                    context.setDiscoverBackupAddressListSignal(MTBackupAddressSignals.fetchBackupIps(testingEnvironment, currentContext: context, additionalSource: wrappedAdditionalSource, phoneNumber: phoneNumber, mainDatacenterId: datacenterId))
+                }
                 let externalRequestVerificationStream = arguments.externalRequestVerificationStream
                 context.setExternalRequestVerification({ nonce in
                     return MTSignal(generator: { subscriber in
@@ -744,6 +774,10 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
             #endif*/
             
             var rustDisabledReason = networkEngineRustDisabledReason(appConfiguration: appConfiguration, engineState: networkEngine.state, appVersion: arguments.appVersion, timestamp: Int32(Date().timeIntervalSince1970))
+            // MARK: Regram — self-hosted gramsrv nodes use patched MtProtoKit custom RSA keys & DC overrides.
+            if mixLinkSnapshot.isCustomGramsrvNode && rustDisabledReason == nil {
+                rustDisabledReason = "mixlink_custom_node"
+            }
             #if os(macOS)
             if rustDisabledReason == nil {
                 rustDisabledReason = networkLivenessDisabledReason()

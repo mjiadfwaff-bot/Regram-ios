@@ -7,6 +7,9 @@ public struct RGConfig: Codable {
     public var webappUrl: String = ""
     public var botUsername: String = ""
     public var publicKey: String?
+    // MARK: Regram — MixLink static /config bootstrap seeds and Ed25519 public keys (key_id -> base64 raw 32-byte key).
+    public var mixlinkSeedEndpoints: [String]?
+    public var mixlinkConfigPublicKeys: [String: String]?
 }
 
 private func parseRGConfig(_ jsonString: String) -> RGConfig {

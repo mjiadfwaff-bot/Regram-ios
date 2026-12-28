@@ -18,6 +18,7 @@ swift_library(
         "-warnings-as-errors",
     ],
     deps = [
+        "//Reza/MixLinkConfigUI:MixLinkConfigUI", # MARK: Regram
         "//Reza/RGLinkMetadata:RGLinkMetadata", # MARK: Regram
         "//submodules/AsyncDisplayKit",
         "//submodules/TelegramUI/Components/SliderComponent",

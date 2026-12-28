@@ -69,7 +69,8 @@ class ShareRootController: UIViewController {
                 return
             }
             
-            let rootPath = appGroupUrl.path + "/telegram-data"
+            // MARK: Regram — route to the active MixLink cluster data container.
+            let rootPath = rgActiveTelegramDataRootPath(appGroupUrl.path)
             
             let deviceSpecificEncryptionParameters = BuildConfig.deviceSpecificEncryptionParameters(rootPath, baseAppBundleId: baseAppBundleId)
             let encryptionParameters: (Data, Data) = (deviceSpecificEncryptionParameters.key, deviceSpecificEncryptionParameters.salt)

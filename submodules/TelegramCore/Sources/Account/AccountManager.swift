@@ -3,6 +3,7 @@ import Postbox
 import SwiftSignalKit
 internal import TelegramApi
 import MtProtoKit
+import MixLinkConfig // MARK: Regram
 
 private enum AccountKind {
     case authorized
@@ -274,7 +275,8 @@ public func initializeAccountManagement() {
 }
 
 public func rootPathForBasePath(_ appGroupPath: String) -> String {
-    return appGroupPath + "/telegram-data"
+    // MARK: Regram — route to the active MixLink cluster data container.
+    return MixLinkConfigStore.activeRootPath(appGroupPath: appGroupPath)
 }
 
 public func performAppGroupUpgrades(appGroupPath: String, rootPath: String) {

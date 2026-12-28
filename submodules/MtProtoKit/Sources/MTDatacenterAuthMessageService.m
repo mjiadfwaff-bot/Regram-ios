@@ -260,7 +260,17 @@ typedef enum {
             _stage = MTDatacenterAuthStagePQ;
         }
     } else {
-        _publicKeys = defaultPublicKeys(!mtProto.context.isTestingEnvironment);
+        // MARK: Regram — use custom RSA public keys when connected to a self-hosted MixLink/gramsrv node.
+        NSArray<NSString *> *customKeys = mtProto.context.apiEnvironment.customPublicKeys;
+        if (customKeys != nil && customKeys.count > 0) {
+            NSMutableArray<MTDatacenterAuthPublicKey *> *keys = [[NSMutableArray alloc] initWithCapacity:customKeys.count];
+            for (NSString *pem in customKeys) {
+                [keys addObject:[[MTDatacenterAuthPublicKey alloc] initWithPublicKey:pem]];
+            }
+            _publicKeys = keys;
+        } else {
+            _publicKeys = defaultPublicKeys(!mtProto.context.isTestingEnvironment);
+        }
         _stage = MTDatacenterAuthStagePQ;
     }
     

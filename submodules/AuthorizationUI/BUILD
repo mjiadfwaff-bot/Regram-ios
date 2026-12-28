@@ -3,6 +3,8 @@ load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
 rgdeps = [
     "//Reza/RGStrings:RGStrings",
     "//Reza/RGQrLoginSupport:RGQrLoginSupport", # MARK: Regram
+    "//Reza/MixLinkConfig:MixLinkConfig", # MARK: Regram
+    "//Reza/MixLinkConfigUI:MixLinkConfigUI", # MARK: Regram
 ]
 
 swift_library(

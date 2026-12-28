@@ -11,6 +11,7 @@ rgdeps = [
     "//Reza/RGGHSettingsScheme:RGGHSettingsScheme",
     "//Reza/RGConfig:RGConfig",
     "//Reza/RGLogging:RGLogging",
+    "//Reza/MixLinkConfig:MixLinkConfig", # MARK: Regram
 ]
 
 rgsrc = [

@@ -63,7 +63,8 @@ private let accountAuxiliaryMethods = AccountAuxiliaryMethods(fetchResource: { a
 })
 
 private func rootPathForBasePath(_ appGroupPath: String) -> String {
-    return appGroupPath + "/telegram-data"
+    // MARK: Regram — route to the active MixLink cluster data container.
+    return rgActiveTelegramDataRootPath(appGroupPath)
 }
 
 @available(iOS 14.0, *)

@@ -10,7 +10,7 @@ private var sharedLogger: RGLogger?
 private let binaryEventMarker: UInt64 = 0xcadebabef00dcafe
 
 private func rootPathForBasePath(_ appGroupPath: String) -> String {
-    return appGroupPath + "/telegram-data"
+    return rgActiveTelegramDataRootPath(appGroupPath)
 }
 
 public class RGLogger {

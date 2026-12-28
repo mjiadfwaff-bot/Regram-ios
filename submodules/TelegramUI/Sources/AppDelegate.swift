@@ -11,6 +11,8 @@ import RGLogging
 import RGStrings
 import RGSimpleSettings
 import RGAppGroupIdentifier
+import RGConfig // MARK: Regram
+import MixLinkConfig // MARK: Regram
 import RGNotificationRecovery // MARK: Regram
 import UIKit
 import SwiftSignalKit
@@ -602,9 +604,17 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         let buildConfig = BuildConfig(baseAppBundleId: baseAppBundleId)
         self.buildConfig = buildConfig
         let signatureDict = BuildConfigExtra.signatureDict()
-        
-        let apiId: Int32 = buildConfig.apiId
-        let apiHash: String = buildConfig.apiHash
+
+        // MARK: Regram — Bootstrap MixLink dynamic /config and active node selection before rootPath & network init.
+        MixLinkConfigManager.shared.configure(
+            seedEndpoints: RG_CONFIG.mixlinkSeedEndpoints,
+            publicKeysById: RG_CONFIG.mixlinkConfigPublicKeys
+        )
+        MixLinkConfigManager.shared.bootstrap()
+        let mixLinkSnapshot = MixLinkConfigManager.shared.activeSnapshot
+
+        let apiId: Int32 = (mixLinkSnapshot.isCustomGramsrvNode ? mixLinkSnapshot.node.apiId : nil) ?? buildConfig.apiId
+        let apiHash: String = (mixLinkSnapshot.isCustomGramsrvNode ? mixLinkSnapshot.node.apiHash : nil) ?? buildConfig.apiHash
         let languagesCategory = "ios"
         
         let autolockDeadine: Signal<Int32?, NoError>
@@ -2324,6 +2334,7 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     func handleWillEnterForeground() {
         // MARK: Regram
         if self.rgLaunchResetCoordinator != nil { return }
+        MixLinkConfigManager.shared.refreshIfNeeded()
         self.chatReadHold.willEnterForeground()
         if self.isActiveValue {
             self.isInForegroundValue = true
@@ -2977,8 +2988,55 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         })
     }
     #endif
+
+    // MARK: Regram — MixLink node / subscription QR & deep link import handler.
+    private func handleMixLinkImportUrl(_ url: URL) {
+        DispatchQueue.main.async {
+            let result = MixLinkConfigManager.shared.importFromQRCodeOrURL(url.absoluteString)
+            let alert: UIAlertController
+            switch result {
+            case let .success(.importedNodes(nodes)):
+                let firstNode = nodes.first
+                let title = "MixLink 节点导入成功"
+                let names = nodes.map(\.name).joined(separator: "、")
+                let message = "已导入 \(nodes.count) 个节点（\(names)）。是否立即切换？切换集群将重启应用并完整保留各节点账号数据。"
+                alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+                if let firstNode {
+                    alert.addAction(UIAlertAction(title: "立即切换", style: .default, handler: { _ in
+                        let switchResult = MixLinkConfigManager.shared.selectNode(id: firstNode.id)
+                        if case .requiresRestartForClusterChange = switchResult {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                                exit(0)
+                            }
+                        }
+                    }))
+                }
+                alert.addAction(UIAlertAction(title: "稍后", style: .cancel, handler: nil))
+            case let .success(.addedSubscription(subUrl)):
+                alert = UIAlertController(
+                    title: "已添加配置订阅源",
+                    message: "已添加 \(subUrl) 并开始后台同步节点列表。",
+                    preferredStyle: .alert
+                )
+                alert.addAction(UIAlertAction(title: "好", style: .default, handler: nil))
+            case let .failure(error):
+                alert = UIAlertController(
+                    title: "节点导入失败",
+                    message: error.description,
+                    preferredStyle: .alert
+                )
+                alert.addAction(UIAlertAction(title: "好", style: .default, handler: nil))
+            }
+            self.window?.rootViewController?.present(alert, animated: true, completion: nil)
+        }
+    }
     
     private func openUrl(url: URL) {
+        // MARK: Regram — Handle mixlink://node, mixlink://config, and mixlink://import deep links (including commercial QR codes).
+        if MixLinkNodeImportParser.canHandle(url: url) {
+            self.handleMixLinkImportUrl(url)
+            return
+        }
         let _ = (self.sharedContextPromise.get()
         |> take(1)
         |> mapToSignal { sharedApplicationContext -> Signal<(SharedAccountContextImpl, AuthorizedApplicationContext?, UnauthorizedApplicationContext?), NoError> in

@@ -70,6 +70,7 @@ private enum RGProDisclosureLink: String {
     case inputSettings
     case transferSettings
     case networkPolicy
+    case mixlinkNodes // MARK: Regram
     case summarySettings
     case privacySettings
     case bookmarks
@@ -213,6 +214,8 @@ private func RGProControllerEntries(presentationData: PresentationData, page: RG
     entries.append(.disclosure(id: id.count, section: .antiFeatures, link: .privacySettings, text: RGSettingsPage.privacy.titleKey.i18n(lang)))
 
     entries.append(.disclosure(id: id.count, section: .input, link: .inputSettings, text: RGSettingsPage.input.titleKey.i18n(lang)))
+    // MARK: Regram — MixLink multi-node & remote /config manager entry.
+    entries.append(.disclosure(id: id.count, section: .network, link: .mixlinkNodes, text: "MixLink 节点与线路"))
     entries.append(.disclosure(id: id.count, section: .network, link: .networkPolicy, text: "NetworkPolicy.Title".i18n(lang)))
     entries.append(.disclosure(id: id.count, section: .network, link: .transferSettings, text: RGSettingsPage.transfer.titleKey.i18n(lang)))
 
@@ -362,6 +365,7 @@ public func rgProController(context: AccountContext, initialSearchQuery: String?
             case .inputSettings: pushControllerImpl?(rgSettingsController(context: context, page: .input))
             case .summarySettings: pushControllerImpl?(rgLLMSummarySettingsController(context: context))
             case .networkPolicy: pushControllerImpl?(rgNetworkPolicyController(context: context))
+            case .mixlinkNodes: pushControllerImpl?(mixLinkNodeSettingsController(context: context))
             case .transferSettings: pushControllerImpl?(rgSettingsController(context: context, page: .transfer))
             case .privacySettings: pushControllerImpl?(rgSettingsController(context: context, page: .privacy))
             case .messagesPage: pushControllerImpl?(rgProController(context: context, page: .messages))

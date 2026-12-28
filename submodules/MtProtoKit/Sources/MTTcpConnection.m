@@ -1120,6 +1120,12 @@ struct ctr_state {
                 } else {
                     resolveSignal = [MTSignal single:[[MTTcpConnectionData alloc] initWithIp:_mtpIp port:_mtpPort isSocks:false]];
                 }
+            } else if (addressIp != nil && !MTRGIsNumericIP(addressIp)) {
+                // MARK: Regram — resolve domain-based custom datacenter overrides (e.g. gramsrv edges) via MTDNS.
+                int32_t port = _scheme.address.port;
+                resolveSignal = [[[MTDNS resolveProxyHostname:addressIp dohEndpoint:_rgDoHEndpoint preference:_rgIPVersionPreference useSystemDNS:_rgUseSystemDNS] map:^id(NSArray *addresses) { return addresses.firstObject; }] map:^id(NSString *resolvedIp) {
+                    return [[MTTcpConnectionData alloc] initWithIp:resolvedIp port:port isSocks:false];
+                }];
             }
             
             __weak MTTcpConnection *weakSelf = self;

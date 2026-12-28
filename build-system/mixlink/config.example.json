@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "config_version": 2026122901,
+  "ttl_seconds": 3600,
+  "fail_cooldown_hours": 6,
+  "request_timeout_seconds": 4,
+  "config_endpoints": [
+    "https://mixlink.cc/config",
+    "https://cfg-backup.mixlink.cc/config"
+  ],
+  "env": {
+    "brand_name": "MixLink",
+    "brand_name_zh": "纸灰机",
+    "client_api_base": "https://api.mixlink.cc/api/client/v1",
+    "support_url": "https://mixlink.cc/support",
+    "tos_url": "https://mixlink.cc/tos",
+    "privacy_url": "https://mixlink.cc/privacy",
+    "node_store_url": "https://mixlink.cc/nodes",
+    "extra": {},
+    "feature_flags": {
+      "allow_official_nodes": true,
+      "allow_self_hosted_nodes": true,
+      "auto_select_best_node": true,
+      "allow_custom_node_import": true,
+      "allow_qr_node_import": true,
+      "default_selection_mode": "auto"
+    }
+  },
+  "nodes": [
+    {
+      "id": "official-default",
+      "cluster_id": "official",
+      "name": "官方节点",
+      "type": "official",
+      "enabled": true,
+      "priority": 10,
+      "probe": {
+        "type": "tcp",
+        "host": "149.154.167.50",
+        "port": 443
+      }
+    },
+    {
+      "id": "self-hk-01",
+      "cluster_id": "mixlink-prod",
+      "name": "自部署 · 香港",
+      "type": "gramsrv",
+      "enabled": true,
+      "priority": 20,
+      "default_dc_id": 2,
+      "dcs": [
+        {
+          "dc_id": 2,
+          "host": "hk-edge.mixlink.cc",
+          "port": 443
+        }
+      ],
+      "fallback_all_dcs_to_default": true,
+      "rsa_public_keys_pem": [
+        "-----BEGIN RSA PUBLIC KEY-----\nREPLACE_WITH_GRAMSRV_SERVER_RSA_PUBLIC_KEY\n-----END RSA PUBLIC KEY-----"
+      ],
+      "probe": {
+        "type": "tcp",
+        "host": "hk-edge.mixlink.cc",
+        "port": 443
+      },
+      "commercial": {
+        "provider_name": "MixLink Cloud",
+        "region": "HK",
+        "tags": ["低延迟", "官方推荐"],
+        "recommended": true
+      }
+    }
+  ]
+}

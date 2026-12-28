@@ -11,6 +11,8 @@ import LegacyComponents
 import SolidRoundedButtonNode
 import RMIntro
 import AuthorizationUtils
+import MixLinkConfig // MARK: Regram
+import MixLinkConfigUI // MARK: Regram
 
 public final class AuthorizationSequenceSplashController: ViewController {
     private var controllerNode: AuthorizationSequenceSplashControllerNode {
@@ -31,6 +33,22 @@ public final class AuthorizationSequenceSplashController: ViewController {
     private let activateLocalizationDisposable = MetaDisposable()
     
     private let startButton: SolidRoundedButtonNode
+    // MARK: Regram — Pre-login MixLink node selector pill button.
+    private let mixLinkNodeButton: UIButton = {
+        let button = UIButton(type: .system)
+        if #available(iOS 15.0, *) {
+            var cfg = UIButton.Configuration.tinted()
+            cfg.cornerStyle = .capsule
+            cfg.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12)
+            button.configuration = cfg
+        } else {
+            button.titleLabel?.font = .systemFont(ofSize: 13, weight: .semibold)
+            button.layer.cornerRadius = 15
+            button.clipsToBounds = true
+        }
+        return button
+    }()
+    private var mixLinkObserver: NSObjectProtocol?
     
     init(accountManager: AccountManager<TelegramAccountManagerTypes>, account: UnauthorizedAccount, theme: PresentationTheme) {
         self.accountManager = accountManager
@@ -110,6 +128,22 @@ public final class AuthorizationSequenceSplashController: ViewController {
             let _ = self?.startButton.updateLayout(width: width, transition: .immediate)
             return self?.startButton.view
         }
+
+        // MARK: Regram — Pre-login MixLink node switcher pill button.
+        if #available(iOS 15.0, *) {
+            var cfg = self.mixLinkNodeButton.configuration ?? UIButton.Configuration.tinted()
+            cfg.baseForegroundColor = theme.list.itemAccentColor
+            cfg.baseBackgroundColor = theme.list.itemAccentColor
+            self.mixLinkNodeButton.configuration = cfg
+        } else {
+            self.mixLinkNodeButton.backgroundColor = theme.list.itemAccentColor.withAlphaComponent(0.14)
+            self.mixLinkNodeButton.setTitleColor(theme.list.itemAccentColor, for: .normal)
+        }
+        self.mixLinkNodeButton.addTarget(self, action: #selector(self.mixLinkNodeButtonPressed), for: .touchUpInside)
+        self.updateMixLinkNodeButtonTitle()
+        self.mixLinkObserver = NotificationCenter.default.addObserver(forName: .mixLinkConfigDidChange, object: nil, queue: .main) { [weak self] _ in
+            self?.updateMixLinkNodeButtonTitle()
+        }
     }
     
     required init(coder aDecoder: NSCoder) {
@@ -118,6 +152,41 @@ public final class AuthorizationSequenceSplashController: ViewController {
     
     deinit {
         self.activateLocalizationDisposable.dispose()
+        if let obs = self.mixLinkObserver {
+            NotificationCenter.default.removeObserver(obs)
+        }
+    }
+
+    @objc private func mixLinkNodeButtonPressed() {
+        let modal = MixLinkNodeCenterViewController.makeModal(allowCrossClusterAutoSwitch: true)
+        self.present(modal, animated: true, completion: nil)
+    }
+
+    private func updateMixLinkNodeButtonTitle() {
+        let snap = MixLinkConfigManager.shared.activeSnapshot
+        let prefix = (snap.selectionMode == .auto) ? "自动 · " : ""
+        let title = "线路: \(prefix)\(snap.node.name)"
+        if #available(iOS 15.0, *) {
+            var cfg = self.mixLinkNodeButton.configuration ?? UIButton.Configuration.tinted()
+            var attr = AttributedString(title)
+            attr.font = .systemFont(ofSize: 13, weight: .semibold)
+            cfg.attributedTitle = attr
+            self.mixLinkNodeButton.configuration = cfg
+        } else {
+            self.mixLinkNodeButton.setTitle(title, for: .normal)
+        }
+        self.mixLinkNodeButton.sizeToFit()
+        if let layout = self.validLayout {
+            self.layoutMixLinkNodeButton(layout: layout)
+        }
+    }
+
+    private func layoutMixLinkNodeButton(layout: ContainerViewLayout) {
+        self.mixLinkNodeButton.sizeToFit()
+        let size = CGSize(width: max(self.mixLinkNodeButton.bounds.width, 88), height: 30)
+        let x = layout.size.width - layout.safeInsets.right - size.width - 16.0
+        let y = max(layout.statusBarHeight ?? 20.0, layout.safeInsets.top) + 12.0
+        self.mixLinkNodeButton.frame = CGRect(origin: CGPoint(x: x, y: y), size: size)
     }
     
     public override func loadDisplayNode() {
@@ -173,11 +242,16 @@ public final class AuthorizationSequenceSplashController: ViewController {
             }
             self.controller.viewDidAppear(false)
         }
+        if self.mixLinkNodeButton.superview == nil {
+            self.displayNode.view.addSubview(self.mixLinkNodeButton)
+        }
+        self.displayNode.view.bringSubviewToFront(self.mixLinkNodeButton)
     }
     
     public override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.addControllerIfNeeded()
+        self.layoutMixLinkNodeButton(layout: layout)
         self.controller.viewWillAppear(false)
     }
     
@@ -209,6 +283,7 @@ public final class AuthorizationSequenceSplashController: ViewController {
         self.controllerNode.containerLayoutUpdated(layout, navigationBarHeight: 0.0, transition: transition)
         
         self.addControllerIfNeeded()
+        self.layoutMixLinkNodeButton(layout: layout)
         if case .immediate = transition {
             self.controller.view.frame = controllerFrame
         } else {

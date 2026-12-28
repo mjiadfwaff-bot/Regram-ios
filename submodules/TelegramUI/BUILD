@@ -15,6 +15,7 @@ rgdeps = [
     "//Reza/RGConfig:RGConfig",
     "//Reza/RGAPIWebSettings:RGAPIWebSettings",
     "//Reza/RGAppGroupIdentifier:RGAppGroupIdentifier",
+    "//Reza/MixLinkConfig:MixLinkConfig", # MARK: Regram
     "//Reza/RGSimpleSettings:RGSimpleSettings",
     "//Reza/RGTranscription:RGTranscription",
     "//Reza/RGChatHistoryProcessing:RGChatHistoryProcessing", # MARK: Regram
