@@ -1,9 +1,6 @@
 name: Build Reza
 
 on:
-  push:
-    branches:
-      - '**'
   workflow_dispatch:
 
 permissions:

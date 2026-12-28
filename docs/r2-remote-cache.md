@@ -1,17 +1,16 @@
-# Cloudflare R2 远程 Bazel 缓存使用指南
+# Cloudflare R2 远程 Bazel 缓存使用指南（CircleCI + 本地 Mac）
 
-本仓库支持通过轻量级 `bazel-remote` 代理将 **Cloudflare R2** 作为 Bazel 共享二进制缓存后端，实现：
-- **GitHub Actions 与本地 Mac 共享编译产物二进制**（WebRTC、FFmpeg、OpenSSL、TDLib、Rust、Lean、Swift 模块等）。
-- **零常驻服务器运维、零 R2 流出流量费**。
-- **突破 GitHub Actions Cache 10 GB 上限**，跨分支、跨机器按内容哈希复用。
+本仓库通过轻量级 `bazel-remote` 代理将 **Cloudflare R2** 作为 Bazel 共享二进制缓存后端，实现：
+- **CircleCI（M4 Pro + Xcode 27.0）与本地 Mac 共享编译产物二进制**（WebRTC、FFmpeg、OpenSSL、TDLib、Rust、Lean、Swift 模块等）。
+- **零常驻服务器运维、零 R2 流出流量费**，突破 CI 单次缓存体积限制。
 
 ---
 
 ## 1. Cloudflare R2 准备
 
-1. 在 Cloudflare 控制台创建一个 R2 Bucket（例如 `reza-bazel-cache`）。
+1. 创建 R2 Bucket（例如 `reza-bazel-cache`）。
 2. 在 Bucket 的 **Settings → Object lifecycle rules** 中添加一条自动过期规则（例如 **30 天后过期删除对象**），将长期存储稳定控制在 30–50 GB 内。
-3. 创建 R2 API Token（Object Read & Write），记下：
+3. 创建 R2 API Token（Object Read & Write），准备 4 个环境变量：
    - `R2_ENDPOINT`（如 `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`）
    - `R2_BUCKET`
    - `R2_ACCESS_KEY_ID`
@@ -19,15 +18,23 @@
 
 ---
 
-## 2. GitHub Actions 配置与工作流
+## 2. CircleCI 配置与触发（默认主力 CI）
 
-在仓库 **Settings → Secrets and variables → Actions** 中配置上述 4 个 Secret 后：
+配置文件位于 [.circleci/config.yml](../.circleci/config.yml)，默认配置为：
+- **Xcode**：`27.0.0`（与本地 Xcode 27.0 完全对齐，无需升级即可 100% 命中同一批 R2 缓存；也可在手动触发时改成 `27.1.0`）
+- **机器规格**：`m4pro.medium`（6 核 / 28 GB RAM，支持手动切换 `m4pro.large`）
+- **默认模式**：`sim_debug`（预热 Apple Silicon 模拟器 Debug 缓存；手动触发可选 `sim_debug` / `release_arm64` / `both`）
 
-- **[Warm Bazel R2 Cache](../.github/workflows/r2-cache-warm.yml)**：
-  - 每次 `push` 自动使用 `sim_debug` 模式预热 Apple Silicon 模拟器 Debug 缓存（无需个人证书或 `REZA_BUILD_CONFIGURATION`）。
-  - 也可在 Actions 页面手动触发 `workflow_dispatch`，选择 `sim_debug`、`release_arm64` 或 `both`。
-- **[Build Reza](../.github/workflows/build.yml)**：
-  - 配置了 `REZA_BUILD_CONFIGURATION` 时构建真机 `arm64` 参考 IPA；若同时配置了 `R2_*` Secrets，会自动使用 Cloudflare R2 替代 GitHub Actions Cache。
+接入步骤：
+1. 登录 [CircleCI](https://app.circleci.com/)，关联你的 Fork 仓库 `mjiadfwaff-bot/Regram-ios`。
+2. 在项目的 **Project Settings → Environment Variables** 中添加上述 4 个环境变量：
+   - `R2_ENDPOINT`
+   - `R2_BUCKET`
+   - `R2_ACCESS_KEY_ID`
+   - `R2_SECRET_ACCESS_KEY`
+3. 推送代码到分支，或在 CircleCI 界面点击 **Trigger Pipeline** 即可秒级启动构建并写入 R2 缓存。
+
+*(GitHub Actions 工作流已改为手动 `workflow_dispatch`，避免推送时在无 `xcode-27` 权限的账号下产生空转排队任务。)*
 
 ---
 
@@ -52,5 +59,3 @@
      --disableExtensions
    ```
 4. 在 Xcode 中打开 `Telegram/Reza.xcodeproj`，选择 `Reza` scheme 和任意 iOS 模拟器直接运行调试即可。
-
-> **命中率提示**：要让本地 Mac 直接命中 GitHub Actions 写入 R2 的编译产物，本机 Xcode 版本需要与 `xcode-27` Runner 输出的 Xcode 版本一致（可在 Actions Summary 的 **Runner Toolchain** 区块查看）。

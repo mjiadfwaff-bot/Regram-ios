@@ -1,9 +1,6 @@
 name: Warm Bazel R2 Cache
 
 on:
-  push:
-    branches:
-      - '**'
   workflow_dispatch:
     inputs:
       mode:
