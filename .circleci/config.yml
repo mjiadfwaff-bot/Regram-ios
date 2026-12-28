@@ -72,12 +72,9 @@ jobs:
           command: |
             set -euo pipefail
             mkdir -p build-input/ci
-            read -r bazel_version bazel_sha < <(python3 - <<'PY'
-            import json
-            version, checksum = json.load(open('versions.json'))['bazel'].split(':')
-            print(version, checksum)
-            PY
-            )
+            bazel_meta="$(python3 -c "import json; v, s = json.load(open('versions.json'))['bazel'].split(':'); print(v, s)")"
+            bazel_version="${bazel_meta%% *}"
+            bazel_sha="${bazel_meta#* }"
             bazel_path="$PWD/build-input/bazel-$bazel_version-darwin-arm64"
             if [[ ! -f "$bazel_path" ]]; then
               curl --fail --location --retry 3 \
@@ -86,28 +83,31 @@ jobs:
             fi
             printf '%s  %s\n' "$bazel_sha" "$bazel_path" | shasum -a 256 --check --status
             chmod +x "$bazel_path"
-            echo "export BAZEL_PATH='$bazel_path'" >> "$BASH_ENV"
+            printf "export BAZEL_PATH='%s'\n" "$bazel_path" >> "$BASH_ENV"
 
-            cat > build-input/ci/warm-config.json <<'JSON'
-            {
-              "rg_config": "",
-              "telegram_api_hash": "7245de8e747a0d6fbe11f7cc14fcc0bb",
-              "telegram_api_id": "8",
-              "telegram_app_center_id": "0",
-              "telegram_app_specific_url_scheme": "tg",
-              "telegram_appstore_id": "0",
-              "telegram_aps_environment": "development",
-              "telegram_bundle_id": "ph.telegra.Telegraph",
-              "telegram_enable_icloud": false,
-              "telegram_enable_siri": false,
-              "telegram_enable_watch": true,
-              "telegram_is_appstore_build": "false",
-              "telegram_is_internal_build": "true",
-              "telegram_premium_iap_product_id": "",
-              "telegram_team_id": "C67CF9S4VU",
-              "telegram_use_xcode_managed_codesigning": false
+            python3 -c '
+            import json
+            from pathlib import Path
+            cfg = {
+                "rg_config": "",
+                "telegram_api_hash": "7245de8e747a0d6fbe11f7cc14fcc0bb",
+                "telegram_api_id": "8",
+                "telegram_app_center_id": "0",
+                "telegram_app_specific_url_scheme": "tg",
+                "telegram_appstore_id": "0",
+                "telegram_aps_environment": "development",
+                "telegram_bundle_id": "ph.telegra.Telegraph",
+                "telegram_enable_icloud": False,
+                "telegram_enable_siri": False,
+                "telegram_enable_watch": True,
+                "telegram_is_appstore_build": "false",
+                "telegram_is_internal_build": "true",
+                "telegram_premium_iap_product_id": "",
+                "telegram_team_id": "C67CF9S4VU",
+                "telegram_use_xcode_managed_codesigning": False,
             }
-            JSON
+            Path("build-input/ci/warm-config.json").write_text(json.dumps(cfg, indent=2) + "\n")
+            '
             python3 build-system/ci/prepare.py \
               --config build-input/ci/warm-config.json \
               --output build-input/configuration-repository \
