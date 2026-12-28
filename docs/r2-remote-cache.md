@@ -18,21 +18,27 @@
 
 ---
 
-## 2. CircleCI 配置与触发（默认主力 CI）
+## 2. 分支规范与 CircleCI 配置（默认主力 CI）
 
-配置文件位于 [.circleci/config.yml](../.circleci/config.yml)，默认配置为：
+### 分支约定
+- `master`：保持与上游 `RegramDev/Regram-ios` 同步（纯净上游基线，不承载定制提交）。
+- `mixlink-iOS/master`：MixLink 定制主干分支。
+- `mixlink-iOS/develop`（及 `mixlink-iOS/*`）：MixLink 日常开发与特性分支。
+
+### CircleCI 工作流
+配置文件位于 [.circleci/config.yml](../.circleci/config.yml)，仅对 `mixlink-iOS/*` 分支（含 `mixlink-iOS/master`、`mixlink-iOS/develop`）自动触发，不会在同步上游 `master` 时误跑：
 - **Xcode**：`27.0.0`（与本地 Xcode 27.0 完全对齐，无需升级即可 100% 命中同一批 R2 缓存；也可在手动触发时改成 `27.1.0`）
 - **机器规格**：`m4pro.medium`（6 核 / 28 GB RAM，支持手动切换 `m4pro.large`）
 - **默认模式**：`sim_debug`（预热 Apple Silicon 模拟器 Debug 缓存；手动触发可选 `sim_debug` / `release_arm64` / `both`）
 
 接入步骤：
-1. 登录 [CircleCI](https://app.circleci.com/)，关联你的 Fork 仓库 `mjiadfwaff-bot/Regram-ios`。
+1. 登录 [CircleCI](https://app.circleci.com/)，关联你的 Fork 仓库 `mjiadfwaff-bot/Regram-ios`（选择分支 `mixlink-iOS/master` 或 `mixlink-iOS/develop` 下的 `.circleci/config.yml`）。
 2. 在项目的 **Project Settings → Environment Variables** 中添加上述 4 个环境变量：
    - `R2_ENDPOINT`
    - `R2_BUCKET`
    - `R2_ACCESS_KEY_ID`
    - `R2_SECRET_ACCESS_KEY`
-3. 推送代码到分支，或在 CircleCI 界面点击 **Trigger Pipeline** 即可秒级启动构建并写入 R2 缓存。
+3. 推送代码到 `mixlink-iOS/*` 分支，或在 CircleCI 界面点击 **Trigger Pipeline** 即可秒级启动构建并写入 R2 缓存。
 
 *(GitHub Actions 工作流已改为手动 `workflow_dispatch`，避免推送时在无 `xcode-27` 权限的账号下产生空转排队任务。)*
 
