@@ -31,6 +31,7 @@ submodules/ChatListUI/Sources/ChatListSearchMediaNode.swift
 submodules/ChatListUI/Sources/Node/ChatListItem.swift
 submodules/ChatListUI/Sources/Node/ChatListNode.swift
 submodules/ChatListUI/Sources/Node/ChatListNodeLocation.swift
+submodules/ChatListUI/Sources/Node/RGChatListPreviewFilter.swift
 submodules/ChatListUI/Sources/TabBarChatListFilterController.swift
 submodules/DebugSettingsUI/Sources/DebugController.swift
 submodules/DirectMediaImageCache/Sources/DirectMediaImageCache.swift
@@ -110,7 +111,6 @@ submodules/TelegramCallsUI/Sources/PresentationGroupCall.swift
 submodules/TelegramCallsUI/Sources/VideoChatScreenParticipantContextMenu.swift
 submodules/TelegramPermissionsUI/Sources/PermissionSplitTest.swift
 submodules/TelegramUI/Components/AdPanelHeaderPanelComponent/Sources/ChatAdPanelNode.swift
-submodules/TelegramUI/Components/AdminUserActionsSheet/Sources/AdminUserActionsSheet.swift
 submodules/TelegramUI/Components/AvatarEditorScreen/Sources/AvatarPreviewComponent.swift
 submodules/TelegramUI/Components/Chat/ChatAvatarNavigationNode/Sources/ChatAvatarNavigationNode.swift
 submodules/TelegramUI/Components/Chat/ChatBotInfoItem/Sources/ChatBotInfoItem.swift
@@ -222,6 +222,7 @@ submodules/TelegramUI/Sources/OpenResolvedUrl.swift
 submodules/TelegramUI/Sources/OverlayAudioPlayerController.swift
 submodules/TelegramUI/Sources/OverlayInstantVideoNode.swift
 submodules/TelegramUI/Sources/PrefetchManager.swift
+submodules/TelegramUI/Sources/RGForceForward.swift
 submodules/TelegramUI/Sources/SharedAccountContext.swift
 submodules/TelegramUI/Sources/SharedMediaPlayer.swift
 submodules/TelegramUI/Sources/SharedWakeupManager.swift
