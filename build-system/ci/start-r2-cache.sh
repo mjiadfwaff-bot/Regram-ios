@@ -38,6 +38,13 @@ if [[ -z "$endpoint" ]]; then
   exit 1
 fi
 
+# Fail fast if the R2 endpoint hostname cannot resolve (avoids silent 60-minute Bazel retry loops).
+endpoint_host="${endpoint%%:*}"
+if ! python3 -c "import socket, sys; socket.getaddrinfo(sys.argv[1], 443)" "$endpoint_host" >/dev/null 2>&1; then
+  echo "ERROR: Cannot resolve R2 endpoint host '$endpoint_host'. Check R2_ENDPOINT (e.g. https://<ACCOUNT_ID>.r2.cloudflarestorage.com)." >&2
+  exit 1
+fi
+
 os_name="$(uname -s | tr '[:upper:]' '[:lower:]')"
 arch_name="$(uname -m)"
 case "$arch_name" in
