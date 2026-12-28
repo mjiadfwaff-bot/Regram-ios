@@ -25,7 +25,7 @@ jobs:
       WARM_MODE: << pipeline.parameters.warm_mode >>
       R2_PREFIX: reza-bazel-v1
       R2_CACHE_MAX_SIZE_GB: "16"
-      R2_DAEMON: "1"
+      R2_DAEMON: "0"
     steps:
       - checkout
 
@@ -65,7 +65,22 @@ jobs:
 
       - run:
           name: Start bazel-remote backed by Cloudflare R2
+          background: true
           command: bash build-system/ci/start-r2-cache.sh
+
+      - run:
+          name: Wait for bazel-remote readiness
+          command: |
+            set -euo pipefail
+            for i in $(seq 1 60); do
+              if status="$(curl -sf http://127.0.0.1:8080/status 2>/dev/null)"; then
+                echo "bazel-remote is ready: $status"
+                exit 0
+              fi
+              sleep 1
+            done
+            echo "Timed out waiting for bazel-remote on http://127.0.0.1:8080/status" >&2
+            exit 1
 
       - run:
           name: Prepare Bazel binary and synthetic build configuration
@@ -135,6 +150,8 @@ jobs:
 
             # Flags aligned with local Xcode rules_xcodeproj Debug Simulator builds (including all 6 extensions).
             "$BAZEL_PATH" --nohome_rc build //Telegram:Reza \
+              --curses=no --color=no --show_progress_rate_limit=15 \
+              --remote_timeout=120s \
               --xcode_version="$xcode_selector" \
               --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
               --define=buildNumber=10000 \
@@ -175,6 +192,8 @@ jobs:
             jobs=$(( ncpu > 2 ? ncpu - 1 : 2 ))
 
             "$BAZEL_PATH" --nohome_rc build //Telegram:Reza \
+              --curses=no --color=no --show_progress_rate_limit=15 \
+              --remote_timeout=120s \
               --ios_signing_cert_name=- --xcode_version="$xcode_selector" \
               --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
               --define="buildNumber=$build_number" \

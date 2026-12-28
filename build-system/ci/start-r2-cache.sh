@@ -70,6 +70,7 @@ args=(
   "--max_size=$R2_CACHE_MAX_SIZE_GB"
   "--grpc_address=$R2_GRPC_ADDR"
   "--http_address=$R2_HTTP_ADDR"
+  "--experimental_remote_asset_api=true"
   "--s3.endpoint=$endpoint"
   "--s3.bucket=$R2_BUCKET"
   "--s3.prefix=$R2_PREFIX"
@@ -86,7 +87,7 @@ if [[ "$R2_DAEMON" == "1" ]]; then
     echo "bazel-remote is already running (PID $(cat "$R2_PID_FILE"))"
     exit 0
   fi
-  nohup "$bin_path" "${args[@]}" >"$R2_LOG_FILE" 2>&1 &
+  nohup "$bin_path" "${args[@]}" </dev/null >"$R2_LOG_FILE" 2>&1 &
   pid=$!
   echo "$pid" >"$R2_PID_FILE"
 
@@ -111,5 +112,6 @@ if [[ "$R2_DAEMON" == "1" ]]; then
   exit 1
 else
   echo "Starting bazel-remote (gRPC: grpc://${R2_GRPC_ADDR}, HTTP: http://${R2_HTTP_ADDR}, prefix: ${R2_PREFIX})"
+  echo "$$" >"$R2_PID_FILE"
   exec "$bin_path" "${args[@]}"
 fi
