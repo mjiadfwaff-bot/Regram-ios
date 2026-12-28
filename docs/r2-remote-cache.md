@@ -55,13 +55,12 @@
    ```sh
    bash build-system/ci/start-r2-cache.sh
    ```
-3. 另开一个终端，使用 `--cacheHost=grpc://127.0.0.1:9092` 生成 Xcode 工程：
+3. 另开一个终端，使用 `--cacheHost=grpc://127.0.0.1:9092` 生成带全部 6 个扩展的 Xcode 工程：
    ```sh
    python3 build-system/Make/Make.py --overrideXcodeVersion \
      --cacheHost=grpc://127.0.0.1:9092 \
      generateProject \
      --configurationPath=build-input/reza-development.json \
-     --codesigningInformationPath=build-input/local-codesigning \
-     --disableExtensions
+     --codesigningInformationPath=build-input/local-codesigning
    ```
 4. 在 Xcode 中打开 `Telegram/Reza.xcodeproj`，选择 `Reza` scheme 和任意 iOS 模拟器直接运行调试即可。

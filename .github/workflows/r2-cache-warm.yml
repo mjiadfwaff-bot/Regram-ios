@@ -149,13 +149,12 @@ jobs:
           [[ "$xcode_number" == *.*.* ]] || xcode_selector="$xcode_number.0"
           xcode_selector="$xcode_selector.$xcode_build"
 
-          # Align flags with local Xcode rules_xcodeproj Debug Simulator builds so local Mac debugging hits R2 cache directly.
+          # Align flags with local Xcode rules_xcodeproj Debug Simulator builds (including all 6 extensions).
           "$BAZEL_PATH" --nohome_rc --host_jvm_args=-Xmx1536m build //Telegram:Reza \
             --xcode_version="$xcode_selector" \
             --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
             --define=buildNumber=10000 \
             -c dbg --ios_multi_cpus=sim_arm64 \
-            --//Telegram:disableExtensions \
             --//Telegram:disableStripping \
             --features=swift.use_global_module_cache \
             --features=swift.cacheable_swiftmodules \

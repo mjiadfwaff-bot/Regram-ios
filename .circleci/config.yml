@@ -133,13 +133,12 @@ jobs:
             ncpu="$(sysctl -n hw.ncpu)"
             jobs=$(( ncpu > 2 ? ncpu - 1 : 2 ))
 
-            # Flags aligned with local Xcode rules_xcodeproj Debug Simulator builds.
+            # Flags aligned with local Xcode rules_xcodeproj Debug Simulator builds (including all 6 extensions).
             "$BAZEL_PATH" --nohome_rc build //Telegram:Reza \
               --xcode_version="$xcode_selector" \
               --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
               --define=buildNumber=10000 \
               -c dbg --ios_multi_cpus=sim_arm64 \
-              --//Telegram:disableExtensions \
               --//Telegram:disableStripping \
               --features=swift.use_global_module_cache \
               --features=swift.cacheable_swiftmodules \
