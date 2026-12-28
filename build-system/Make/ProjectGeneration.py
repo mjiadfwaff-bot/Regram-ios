@@ -52,7 +52,7 @@ def generate_xcodeproj(build_environment: BuildEnvironment, disable_extensions, 
 
     call_executable(bazel_generate_arguments)
     if app_target_spec == "Telegram:Telegram": # MARK: Regram
-        app_target_spec = "Telegram/Reza"
+        app_target_spec = "Telegram/MixLink"
     xcodeproj_path = '{}.xcodeproj'.format(app_target_spec.replace(':', '/'))
     return xcodeproj_path
 

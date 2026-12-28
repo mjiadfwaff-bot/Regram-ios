@@ -8,13 +8,10 @@ public struct RGSettingsDestination: Hashable {
         "pro.home", "pro.messages", "pro.input", "pro.privacy", "pro.translation", "pro.media", "pro.appearance", "pro.notifications", "pro.network", "pro.tools",
         "settings.appearance", "settings.folders", "settings.chatList", "settings.profiles", "settings.stories", "settings.translation", "settings.messageActions", "settings.media", "settings.photos", "settings.stickers", "settings.recording", "settings.app",
         "settings.input", "settings.transfer", "settings.privacy",
-        "inlineBots", "groupProfile", "startupFolder", "textStyleMenu", "summary", "networkPolicy", "bottomBar", "llm", "stt", "localGifts", "updates", "linkPreview", "antiFeatures", "revokedMarker", "ghostMode", "fonts", "backup", "inactiveChats", "diagnostics", "datacenters", "bookmarks", "chatPreferences", "messageFilter", "hiddenUsers", "groupHiddenMembers", "groupReminders", "antiRevokeChats", "revokedMessages", "appIcons", "appBadges", "contextMenu"
+        "inlineBots", "groupProfile", "startupFolder", "textStyleMenu", "summary", "networkPolicy", "bottomBar", "llm", "stt", "linkPreview", "antiFeatures", "revokedMarker", "ghostMode", "fonts", "backup", "inactiveChats", "diagnostics", "datacenters", "bookmarks", "chatPreferences", "messageFilter", "hiddenUsers", "groupHiddenMembers", "groupReminders", "antiRevokeChats", "revokedMessages", "appIcons", "appBadges", "contextMenu"
     ]
     public init?(page: String, item: String? = nil) {
         guard Self.pages.contains(page), item.map(Self.validItem) ?? true else { return nil }
-        if ["pro.privacy", "pro.tools"].contains(page), item == "localPremium" { self.page = "localGifts"; self.item = item; return }
-        if ["pro.home", "pro.tools"].contains(page), item == "localGifts" { self.page = "localGifts"; self.item = nil; return }
-        if page == "localGifts", item == "catalog" || item == "owned" { self.page = page; self.item = "balance"; return }
         if (page == "settings.appearance" && item == "liquidGlassTintPercent") || (page == "bottomBar" && item == "tint") { self.page = "bottomBar"; self.item = nil; return }
         if page == "settings.chatList", item == "disableChatSwipeOptions" { self.page = page; self.item = "chatListSwipeAction"; return }
         if page == "startupFolder" || (page == "settings.folders" && item == "rememberLastFolder") {
@@ -44,16 +41,16 @@ public struct RGSettingsDestination: Hashable {
         !value.isEmpty && value.count <= 96 && value.utf8.allSatisfy { (48...57).contains($0) || (65...90).contains($0) || (97...122).contains($0) || [45,46,95].contains($0) }
     }
     public var url: URL {
-        // MARK: Regram — emit tg://rg/settings so Telegram chats auto-link copied settings URLs.
+        // MARK: Regram — emit mixlink://settings so MixLink routes local settings links cleanly.
         var components = URLComponents()
-        components.scheme = "tg"; components.host = "rg"; components.path = "/settings"
+        components.scheme = "mixlink"; components.host = "settings"
         components.queryItems = [URLQueryItem(name: "page", value: page)] + (item.map { [URLQueryItem(name: "item", value: $0)] } ?? [])
         return components.url!
     }
     public static func parse(_ url: URL, appSpecificScheme: String) -> RGSettingsDestination? {
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false), components.user == nil, components.password == nil, components.port == nil, components.fragment == nil else { return nil }
         let scheme = components.scheme?.lowercased() ?? "", host = components.host?.lowercased() ?? ""
-        let aliases = ["reza", "rg", "regram"]
+        let aliases = ["mixlink"]
         let supported = scheme == "tg" || aliases.contains(scheme) || (scheme != "sg" && scheme == appSpecificScheme.lowercased())
         guard supported, (aliases.contains(host) && components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")) == "settings") || (aliases.contains(scheme) && host == "settings" && components.path.isEmpty) else { return nil }
         let query = components.queryItems ?? []

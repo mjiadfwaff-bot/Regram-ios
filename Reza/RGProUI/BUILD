@@ -13,7 +13,6 @@ swift_library(
     deps = [
         "//Reza/RGAdFilter:RGAdFilter",
         "//Reza/RGAppGroupIdentifier",
-        "//Reza/RGLocalGifts", # MARK: Regram
         "//Reza/RGItemListUI:RGItemListUI",
         "//Reza/RGLogging:RGLogging",
         "//Reza/RGSimpleSettings:RGSimpleSettings",

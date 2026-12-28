@@ -57,7 +57,7 @@
 /* Do not translate */
 "Settings.Translation.Backend.google" = "Google";
 "Settings.Translation.Backend.system" = "System";
-"Settings.Translation.Backend.Notice" = "Reza will fallback to %@ if selected translation service is not available.";
+"Settings.Translation.Backend.Notice" = "MixLink will fallback to %@ if selected translation service is not available.";
 
 "Settings.Transcription.Header" = "VOICE-TO-TEXT";
 "Settings.Transcription.Backend" = "Service";
@@ -65,7 +65,7 @@
 "Settings.Transcription.Backend.default" = "Telegram";
 /* Do not translate */
 "Settings.Transcription.Backend.apple" = "Apple";
-"Settings.Transcription.Backend.Notice" = "Reza will fallback to %@ if selected transcription service is not available.";
+"Settings.Transcription.Backend.Notice" = "MixLink will fallback to %@ if selected transcription service is not available.";
 
 "Stories.Warning.Author" = "Author";
 "Stories.Warning.ViewStory" = "View Story?";
@@ -114,7 +114,7 @@
 "Common.RestartRequired" = "Restart required";
 "Common.RestartNow" = "Restart Now";
 "Common.OpenTelegram" = "Open Telegram";
-"Common.UseTelegramForPremium" = "Please note that to get Telegram Premium, you must use the official Telegram app. Once you have obtained Telegram Premium, all its features will become available in Reza.";
+"Common.UseTelegramForPremium" = "Please note that to get Telegram Premium, you must use the official Telegram app. Once you have obtained Telegram Premium, all its features will become available in MixLink.";
 "Common.UpdateOS" = "iOS update required";
 "Common.KnowWhatYouDo" = "Please, change these settings only if you know what they do.";
 
@@ -131,7 +131,7 @@
 
 "Settings.ContextMenu" = "CONTEXT MENU";
 "Settings.ContextMenu.Customize" = "Customize Menu";
-"Settings.ContextMenu.Notice" = "Disabled entries will be available in \"Reza\" sub-menu.";
+"Settings.ContextMenu.Notice" = "Disabled entries will be available in \"MixLink\" sub-menu.";
 
 
 "Settings.ChatSwipeOptions" = "Chat List Swipe Options";
@@ -176,7 +176,7 @@
 "Settings.secondsInMessages" = "Seconds in Messages";
 
 "Settings.CallConfirmation" = "Call Confirmation";
-"Settings.CallConfirmation.Notice" = "Reza will ask for your confirmation before making a call.";
+"Settings.CallConfirmation.Notice" = "MixLink will ask for your confirmation before making a call.";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "Make a Call?";
@@ -208,7 +208,7 @@ Matching is case-insensitive.";
 
 "PayWall.MessageFilter.Title" = "Message Filter";
 "PayWall.MessageFilter.Notice" = "Hide SPAM, promotions and annoying messages.";
-"PayWall.MessageFilter.Description" = "Create a list of keywords you don't want to see and Reza will hide messages containing them.";
+"PayWall.MessageFilter.Description" = "Create a list of keywords you don't want to see and MixLink will hide messages containing them.";
 
 "PayWall.Notifications.Title" = "Disable @mentions and replies";
 "PayWall.Notifications.Notice" = "Hide or mute non-important notifications.";
@@ -219,14 +219,14 @@ Matching is case-insensitive.";
 "PayWall.InputToolbar.Description" = "Apply and clear Formatting or insert new lines like a Pro.";
 
 "PayWall.AppIcons.Title" = "Unique App Icons and Badges";
-"PayWall.AppIcons.Notice" = "Customize Reza look on your home screen and screenshots.";
+"PayWall.AppIcons.Notice" = "Customize MixLink look on your home screen and screenshots.";
 
-"PayWall.About.Title" = "About Reza Pro";
-"PayWall.About.Notice" = "Free version of Reza provides dozens of features and improvements over Telegram app. Innovating and keeping Reza in sync with monthly Telegram updates is a huge effort that requires a lot of time and expensive hardware.\n\nReza is an open-source app that respects your privacy and doesn't bother you with ads. Subscribing to Reza Pro you get access to exclusive features and support an independent developer.";
+"PayWall.About.Title" = "About MixLink Settings";
+"PayWall.About.Notice" = "Free version of MixLink provides dozens of features and improvements over Telegram app. Innovating and keeping MixLink in sync with monthly Telegram updates is a huge effort that requires a lot of time and expensive hardware.\n\nMixLink is an open-source app that respects your privacy and doesn't bother you with ads. Subscribing to MixLink Settings you get access to exclusive features and support an independent developer.";
 /* DO NOT TRANSLATE */
-"PayWall.About.Signature" = "@Kylmakalle";
+"PayWall.About.Signature" = "MixLink";
 /* DO NOT TRANSLATE */
-"PayWall.About.SignatureURL" = "https://t.me/Kylmakalle";
+"PayWall.About.SignatureURL" = "https://mixlink.cc";
 
 "PayWall.ProSupport.Title" = "Troubles with payment?";
 "PayWall.ProSupport.Contact" = "No worries!";
@@ -234,8 +234,8 @@ Matching is case-insensitive.";
 "PayWall.RestorePurchases" = "Restore Purchases";
 "PayWall.Terms" = "Terms of Service";
 "PayWall.Privacy" = "Privacy Policy";
-"PayWall.Notice.Markdown" = "By subscribing to Reza Pro you agree to the [Reza Terms of Service](%1$@) and [Privacy Policy](%2$@).";
-"PayWall.Notice.Raw" = "By subscribing to Reza Pro you agree to the Reza Terms of Service and Privacy Policy.";
+"PayWall.Notice.Markdown" = "By subscribing to MixLink Settings you agree to the [MixLink Terms of Service](%1$@) and [Privacy Policy](%2$@).";
+"PayWall.Notice.Raw" = "By subscribing to MixLink Settings you agree to the MixLink Terms of Service and Privacy Policy.";
 
 "PayWall.Button.OpenPro" = "Use Pro features";
 "PayWall.Button.Purchasing" = "Purchasing...";
@@ -350,7 +350,7 @@ Matching is case-insensitive.";
 /* Per-chat anti-revoke */
 "AntiRevoke.PerChat.Title" = "Keep Deleted Messages";
 "AntiRevoke.PerChat.Notice" = "When on, messages deleted by the other side in this chat are kept and marked as deleted.";
-"AntiRevoke.PerChat.AllChats" = "Deleted messages are kept in all chats. You can change this in Reza Pro → Anti-Deletion & Restrictions.";
+"AntiRevoke.PerChat.AllChats" = "Deleted messages are kept in all chats. You can change this in MixLink Settings → Anti-Deletion & Restrictions.";
 "AntiRevoke.PerChat.AllChatsNotice" = "Global anti-revoke is on. Turn this off to allow deleted messages to be removed in this chat only.";
 "AntiRevoke.Chats.Title" = "Chats Keeping Deleted Messages";
 "AntiRevoke.Chats.Notice" = "Messages deleted in these chats are kept and marked as deleted. Swipe left to remove; tap to open the profile.";
@@ -432,13 +432,13 @@ Matching is case-insensitive.";
 "Fonts.Storage.Downloads" = "Downloaded";
 "Fonts.ClearDownloads" = "Clear Downloaded Fonts";
 "Fonts.ClearDownloads.Notice" = "Clear downloaded fonts and restore built-in selections to the system font? Imported font files are retained.";
-"Settings.Search.Pro" = "Matching Settings in Reza Pro";
+"Settings.Search.Pro" = "Matching Settings in MixLink Settings";
 "Fonts.Preview.Download" = "Download to preview this font";
 
 "Backup.Title" = "Configuration Backup";
 "Backup.Export" = "Export Selected Settings";
 "Backup.Import" = "Import Settings File";
-"Backup.Notice" = "Backs up Reza preferences, rules, font selections and related navigation controls. Account sessions and font files are excluded. Import always opens a preview before applying changes.";
+"Backup.Notice" = "Backs up MixLink preferences, rules, font selections and related navigation controls. Account sessions and font files are excluded. Import always opens a preview before applying changes.";
 "Backup.Categories" = "Categories";
 "Backup.Category.appearance" = "Appearance & Navigation";
 "Backup.Category.messages" = "Messages & Input";
@@ -454,7 +454,7 @@ Matching is case-insensitive.";
 "Backup.Reset" = "Reset Selected Categories";
 "Backup.Reset.Notice" = "Selected categories return to their defaults. This does not clear messages or account sessions.";
 "Backup.Error" = "Could Not Import or Export Settings";
-"Backup.Error.Notice" = "Choose a valid Reza settings JSON file up to 2 MB. Unsupported versions, invalid types and out-of-range values are rejected.";
+"Backup.Error.Notice" = "Choose a valid MixLink settings JSON file up to 2 MB. Unsupported versions, invalid types and out-of-range values are rejected.";
 "Backup.Restore.Notice" = "Replace the selected categories with the previewed settings? Other categories are preserved.";
 "Backup.Done" = "Settings updated. Restart to refresh every open screen.";
 "ChatPreferences.Title" = "Per-Chat Settings";
@@ -533,7 +533,7 @@ Matching is case-insensitive.";
 "MediaMetadata.NotDownloaded" = "Some details are unavailable until the media is fully downloaded.";
 
 "JoinFolder.Setting" = "Choose Folder After Joining";
-"JoinFolder.Setting.Notice" = "After you join a group or channel, Reza offers to add it to one of your chat folders.";
+"JoinFolder.Setting.Notice" = "After you join a group or channel, MixLink offers to add it to one of your chat folders.";
 "JoinFolder.Picker.Title" = "Add “%@” to a folder";
 "JoinFolder.Unavailable" = "This chat could not be added. The folder may have been deleted or reached its chat limit. Tidy up your folders and try again.";
 "DoubleTap.Action" = "Double-Tap on Message";
@@ -572,9 +572,9 @@ Matching is case-insensitive.";
 "ProfileBadge.developer" = "Developer";
 "ProfileBadge.coreTester" = "Core Tester";
 "ProfileBadge.sponsor" = "Sponsor";
-"ProfileBadge.developer.Info" = "A developer of Reza.";
-"ProfileBadge.coreTester.Info" = "A core tester helping verify Reza.";
-"ProfileBadge.sponsor.Info" = "A supporter of Reza.";
+"ProfileBadge.developer.Info" = "A developer of MixLink.";
+"ProfileBadge.coreTester.Info" = "A core tester helping verify MixLink.";
+"ProfileBadge.sponsor.Info" = "A supporter of MixLink.";
 
 "LLMTranslation.Title" = "LLM Translation";
 "LLMTranslation.Format" = "API Format";
@@ -608,31 +608,31 @@ Matching is case-insensitive.";
 // MARK: Regram — QR request diagnostics and certificate updates.
 "QrLogin.RequestTimedOut" = "The login token request timed out. Check your Telegram connection or proxy and retry.";
 "QrLogin.RequestError" = "Telegram rejected the login token request: %1$@";
-"AppUpdate.Title" = "Reza Updates";
+"AppUpdate.Title" = "MixLink Updates";
 "AppUpdate.CurrentVersion" = "Installed version";
 "AppUpdate.Check" = "Check for Updates";
 "AppUpdate.Checking" = "Checking for updates…";
-"AppUpdate.Available" = "A Reza update is available";
+"AppUpdate.Available" = "A MixLink update is available";
 "AppUpdate.UpToDate" = "You are using the latest version";
 "AppUpdate.Downloading" = "Downloading update…";
 "AppUpdate.Signing" = "Signing with your certificate…";
 "AppUpdate.PreparingInstall" = "Preparing installation…";
 "AppUpdate.Ready" = "The update is ready to install";
-"AppUpdate.InstallRequested" = "Installation requested. Confirm in the iOS prompt, then reopen Reza.";
+"AppUpdate.InstallRequested" = "Installation requested. Confirm in the iOS prompt, then reopen MixLink.";
 "AppUpdate.Prepare" = "Download and Sign Update";
 "AppUpdate.Install" = "Install Update";
 "AppUpdate.Cancel" = "Cancel";
 "AppUpdate.Later" = "Later";
 "AppUpdate.AutomaticCheck" = "Automatically check for updates";
 "AppUpdate.AutomaticPrepare" = "Automatically download and sign";
-"AppUpdate.AutomaticNotice" = "Check GitHub Releases when Reza opens, at most once every six hours. With automatic download enabled, tap Update to download and sign in the background, then confirm installation when ready. LCSign provides the installation manifest.";
+"AppUpdate.AutomaticNotice" = "Check GitHub Releases when MixLink opens, at most once every six hours. With automatic download enabled, tap Update to download and sign in the background, then confirm installation when ready. LCSign provides the installation manifest.";
 "AppUpdate.CertificatePassword" = "P12 password";
 "AppUpdate.ImportCertificate" = "Import P12 Certificate";
 "AppUpdate.ImportProfiles" = "Import Provisioning Profiles";
 "AppUpdate.RemoveCertificate" = "Remove Certificate";
-"AppUpdate.CertificateNotice" = "Select one P12/PFX certificate and its provisioning profiles together, then enter the password to verify and save them. Use the same certificate that installed Reza. Matching profiles from the installed app are included automatically. Files and password stay in this device’s Keychain.";
-"AppUpdate.ServiceNotice" = "LCSign provides the HTTPS installation manifest. The signed IPA is delivered through this device’s local loopback connection. Your certificate, password and IPA are not uploaded. If a node fails, Reza tries the next one.";
-"AppUpdate.CertificateImported" = "Certificate saved on this device and matched to the installed app. It remains available after restarting or updating Reza, until you remove it.";
+"AppUpdate.CertificateNotice" = "Select one P12/PFX certificate and its provisioning profiles together, then enter the password to verify and save them. Use the same certificate that installed MixLink. Matching profiles from the installed app are included automatically. Files and password stay in this device’s Keychain.";
+"AppUpdate.ServiceNotice" = "LCSign provides the HTTPS installation manifest. The signed IPA is delivered through this device’s local loopback connection. Your certificate, password and IPA are not uploaded. If a node fails, MixLink tries the next one.";
+"AppUpdate.CertificateImported" = "Certificate saved on this device and matched to the installed app. It remains available after restarting or updating MixLink, until you remove it.";
 "AppUpdate.ProfilesImported" = "Imported %1$@ provisioning profiles.";
 "AppUpdate.Validating" = "Checking certificate and provisioning profiles…";
 "AppUpdate.ProfileMissing" = "No provisioning profile is available. Import the profiles used to install this app and its extensions.";
@@ -658,10 +658,10 @@ Matching is case-insensitive.";
 "AppUpdate.InvalidManifest" = "The installation service returned an invalid installation manifest.";
 "AppUpdate.NetworkError" = "Unable to connect. Check your network and installation service, then retry.";
 "AppUpdate.HashMismatch" = "The downloaded package failed verification. Please retry.";
-"AppUpdate.NotConfigured" = "Import the same certificate used to install Reza first.";
+"AppUpdate.NotConfigured" = "Import the same certificate used to install MixLink first.";
 "AppUpdate.KeychainError" = "Unable to save credentials to the device Keychain.";
 "AppUpdate.InvalidCertificate" = "The P12 certificate, password or validity period is incorrect.";
-"AppUpdate.CertificateMismatch" = "Use the same certificate that signed the currently installed Reza.";
+"AppUpdate.CertificateMismatch" = "Use the same certificate that signed the currently installed MixLink.";
 "AppUpdate.InvalidProfile" = "A matching, unexpired profile is required for the app and every extension.";
 "AppUpdate.InvalidArchive" = "Unable to unpack or package this update.";
 "AppUpdate.IdentityMismatch" = "The update’s version or extension layout does not match this installation.";
@@ -743,7 +743,7 @@ Matching is case-insensitive.";
 "Settings.ProCategory.notifications" = "Notifications & Alerts";
 "Settings.ProCategory.tools" = "Management & Tools";
 "Settings.Frequent" = "Frequently Used";
-"Settings.ProHub.Notice" = "Message tools, privacy, translation, transcription, media and backups are in Reza Pro.";
+"Settings.ProHub.Notice" = "Message tools, privacy, translation, transcription, media and backups are in MixLink Settings.";
 "Settings.Search.AllOptions" = "Search all detailed settings";
 "Settings.MediaLoading.Title" = "Downloads & Playback";
 "Settings.Transcription.Backend.openAICompatible" = "Custom API (OpenAI compatible)";
@@ -759,17 +759,17 @@ Matching is case-insensitive.";
 "AppUpdate.DownloadTrollStore" = "Download Update";
 "AppUpdate.AutomaticDownload" = "Automatically Download Updates";
 "AppUpdate.TrollStoreNotice" = "Download and verify the IPA from GitHub Releases, then install through TrollStore without a certificate. With automatic download enabled, tap Update to download in the background, then confirm installation when ready. Enable the URL Scheme in TrollStore settings first.";
-"AppUpdate.TrollStoreReceived" = "Update delivered to TrollStore. Finish installation there, then reopen Reza to confirm the new version.";
+"AppUpdate.TrollStoreReceived" = "Update delivered to TrollStore. Finish installation there, then reopen MixLink to confirm the new version.";
 "AppUpdate.TrollStoreUnavailable" = "Unable to open the TrollStore installer. Make sure TrollStore is installed and its URL Scheme option is enabled.";
 "AppUpdate.TrollStoreNotStarted" = "TrollStore has not requested the update package. Enable its URL Scheme option and retry. Opening Magnifier means the scheme is not handled by TrollStore.";
 "AppUpdate.ImportConfirm" = "Verify and Import";
 "AppUpdate.ImportSigningMaterials" = "Import P12 and Profiles";
 "AppUpdate.CertificateSelection" = "Select exactly one P12/PFX certificate, together with any matching .mobileprovision files.";
 "AppUpdate.OpenGitHub" = "Open GitHub Release";
-"AppUpdate.AutomaticExit" = "Exit Reza Automatically for Installation";
-"AppUpdate.AutomaticExitNotice" = "Exit automatically after the system receives the complete update package. A rejected or interrupted installation request does not close Reza.";
-"AppUpdate.InstallerReceived" = "Update package delivered to the system installer. Reopen Reza after installation to confirm the new version.";
-"Settings.Pro.Title" = "Reza Pro";
+"AppUpdate.AutomaticExit" = "Exit MixLink Automatically for Installation";
+"AppUpdate.AutomaticExitNotice" = "Exit automatically after the system receives the complete update package. A rejected or interrupted installation request does not close MixLink.";
+"AppUpdate.InstallerReceived" = "Update package delivered to the system installer. Reopen MixLink after installation to confirm the new version.";
+"Settings.Pro.Title" = "MixLink Settings";
 "Settings.Search.NoResults" = "No matching settings";
 "Settings.Tabs.Customize" = "Bottom Bar Layout";
 "Settings.ChatList.HideSeparators" = "Hide Chat Separators";
@@ -872,15 +872,15 @@ Matching is case-insensitive.";
 "Settings.AutomaticallyRevealSpoilers" = "Automatically Reveal Spoilers";
 "Settings.AutomaticallyRevealSpoilers.Notice" = "Show spoiler text, photos and videos without tapping. Disabled by default.";
 
-"EraseData.ContainerUnavailable" = "The data container is unavailable. The request is saved; reopen Reza to retry.";
+"EraseData.ContainerUnavailable" = "The data container is unavailable. The request is saved; reopen MixLink to retry.";
 "EraseData.Close" = "Close App";
-"EraseData.Progress" = "Erasing data… Please keep Reza open.";
+"EraseData.Progress" = "Erasing data… Please keep MixLink open.";
 "EraseData.Done" = "All data erased";
-"EraseData.DoneNotice" = "Close Reza and open it again to start fresh.";
+"EraseData.DoneNotice" = "Close MixLink and open it again to start fresh.";
 "EraseData.Errors" = "Erased with errors";
 "EraseData.ErrorsNotice" = "Could not remove: %@";
 "AppUpdate.Update" = "Update";
-"AppUpdate.InstallPrompt" = "Reza %@ has been downloaded and verified. Install the update now?";
+"AppUpdate.InstallPrompt" = "MixLink %@ has been downloaded and verified. Install the update now?";
 "AppUpdate.UpdateFailed" = "Update failed";
 
 "EditHistory.RevealPhoto" = "Tap to reveal photo";
@@ -986,8 +986,8 @@ Matching is case-insensitive.";
 
 "AppUpdate.LiveActivity" = "Show update progress in Live Activities";
 "AppUpdate.ActivityOpen" = "Open update page";
-"AppUpdate.ActivityStale" = "Progress will refresh when Reza can run";
-"AppUpdate.ActivityDownloaded" = "Downloaded. Open Reza to finish preparing the update.";
+"AppUpdate.ActivityStale" = "Progress will refresh when MixLink can run";
+"AppUpdate.ActivityDownloaded" = "Downloaded. Open MixLink to finish preparing the update.";
 
 "NetworkPolicy.DNSMode" = "DNS resolution";
 
@@ -1290,7 +1290,7 @@ Matching is case-insensitive.";
 "LocalGifts.SuccessHint" = "The local balance was charged and the gift was added to your profile on this device.";
 "LocalGifts.Remove" = "Remove local gift";
 "LocalGifts.RemoveHint" = "Remove this local gift? Local Stars will not be refunded.";
-"LocalGifts.Disabled" = "Enable local gift purchases in Reza settings first.";
+"LocalGifts.Disabled" = "Enable local gift purchases in MixLink settings first.";
 "LocalGifts.InvalidAmount" = "Enter a valid non-negative amount within the allowed range.";
 "LocalGifts.Insufficient" = "Not enough local Stars. Edit the balance in the local customization section.";
 "LocalGifts.Limit" = "Local gifts have reached the storage limit (up to 500 gifts). Remove some gifts and try again.";
@@ -1341,7 +1341,7 @@ Matching is case-insensitive.";
 "AuthorMessages.Search" = "Search this person's messages";
 "AuthorMessages.NoResults" = "No matching messages";
 
-"RecurringMessages.Info" = "Starting on the selected date, silently send once on the first Reza launch each day. Later launches that day do not repeat it. Tasks stay on this device and skip missed days; the selected time does not apply. Edit or delete the task in Scheduled Messages.";
+"RecurringMessages.Info" = "Starting on the selected date, silently send once on the first MixLink launch each day. Later launches that day do not repeat it. Tasks stay on this device and skip missed days; the selected time does not apply. Edit or delete the task in Scheduled Messages.";
 
 "RecurringMessages.DailyStartup" = "Daily on first launch";
 "RecurringMessages.Create" = "Save daily launch task";
@@ -1493,9 +1493,9 @@ Matching is case-insensitive.";
 "Profile.MutualContact.Value" = "Mutual Contact";
 "Profile.MutualContact.Info" = "You and this user have both added each other as contacts.";
 
-"Profile.RezaPro.Title" = "Reza Pro";
-"Profile.RezaPro.SummaryCount" = "%@ Active";
-"Profile.RezaPro.ExemptChat" = "Exempt This Chat (No Filter / Record)";
+"Profile.MixLinkPro.Title" = "MixLink Settings";
+"Profile.MixLinkPro.SummaryCount" = "%@ Active";
+"Profile.MixLinkPro.ExemptChat" = "Exempt This Chat (No Filter / Record)";
 
 "AdSamples.MarkNormalSelected" = "Mark Selected as Normal (%@)";
 "AdSamples.MarkNormalSelectedTitle" = "Mark %@ Records as Normal";

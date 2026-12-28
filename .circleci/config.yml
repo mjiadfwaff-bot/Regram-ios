@@ -6,6 +6,14 @@ parameters:
     enum: ["sim_debug", "release_arm64", "both"]
     default: "sim_debug"
     description: "Target configuration to build and upload to Cloudflare R2 Bazel cache."
+  run_release_tf:
+    type: boolean
+    default: false
+    description: "Set true when manually triggering a signed TestFlight release from mixlink-iOS/master."
+  release_build_number:
+    type: string
+    default: ""
+    description: "Optional explicit CFBundleVersion for TestFlight (auto-increments from versions.json + CIRCLE_BUILD_NUM when empty)."
   xcode_version:
     type: string
     default: "27.0.0"
@@ -16,19 +24,10 @@ parameters:
     default: "m4pro.medium"
     description: "CircleCI macOS Apple Silicon resource class (m4pro.medium: 6 CPU / 28 GB; m4pro.large: 12 CPU / 56 GB)."
 
-jobs:
-  warm-r2-cache:
-    macos:
-      xcode: << pipeline.parameters.xcode_version >>
-    resource_class: << pipeline.parameters.resource_class >>
-    environment:
-      WARM_MODE: << pipeline.parameters.warm_mode >>
-      R2_PREFIX: reza-bazel-v1
-      R2_CACHE_MAX_SIZE_GB: "16"
-      R2_DAEMON: "0"
+commands:
+  setup-common-toolchain:
     steps:
       - checkout
-
       - run:
           name: Verify toolchain and R2 environment variables
           command: |
@@ -43,7 +42,6 @@ jobs:
             xcrun swiftc --version | head -n 1
             echo "CPU cores: $(sysctl -n hw.ncpu), Memory: $(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 )) GB"
             df -h .
-
       - run:
           name: Initialize pinned Git submodules and apply rules_apple patch
           command: |
@@ -53,7 +51,6 @@ jobs:
             if git -C build-system/bazel-rules/rules_apple apply --check ../../patches/rules_apple-local.patch 2>/dev/null; then
               git -C build-system/bazel-rules/rules_apple apply ../../patches/rules_apple-local.patch
             fi
-
       - run:
           name: Ensure Xcode Metal toolchain is installed
           command: |
@@ -62,12 +59,10 @@ jobs:
               xcodebuild -downloadComponent MetalToolchain
             fi
             xcrun metal --version
-
       - run:
           name: Start bazel-remote backed by Cloudflare R2
           background: true
           command: bash build-system/ci/start-r2-cache.sh
-
       - run:
           name: Wait for bazel-remote readiness
           command: |
@@ -82,8 +77,42 @@ jobs:
             echo "Timed out waiting for bazel-remote on http://127.0.0.1:8080/status" >&2
             exit 1
 
+  flush-r2-cache:
+    steps:
       - run:
-          name: Prepare Bazel binary and synthetic build configuration
+          name: Flush bazel-remote uploads to R2 and clean temporary config
+          when: always
+          command: |
+            set -euo pipefail
+            curl -sf http://127.0.0.1:8080/status || true
+            echo ""
+            if [[ -f build-input/bazel-remote.pid ]]; then
+              pid="$(cat build-input/bazel-remote.pid)"
+              if kill -0 "$pid" 2>/dev/null; then
+                kill -TERM "$pid" || true
+                for _ in $(seq 1 60); do
+                  kill -0 "$pid" 2>/dev/null || break
+                  sleep 1
+                done
+              fi
+            fi
+            rm -rf build-input/ci build-input/configuration-repository build-input/bazel-remote.pid
+
+jobs:
+  warm-r2-cache:
+    macos:
+      xcode: << pipeline.parameters.xcode_version >>
+    resource_class: << pipeline.parameters.resource_class >>
+    environment:
+      WARM_MODE: << pipeline.parameters.warm_mode >>
+      R2_PREFIX: reza-bazel-v1
+      R2_CACHE_MAX_SIZE_GB: "16"
+      R2_DAEMON: "0"
+    steps:
+      - setup-common-toolchain
+
+      - run:
+          name: Prepare Bazel binary and synthetic dev configuration
           command: |
             set -euo pipefail
             mkdir -p build-input/ci
@@ -108,10 +137,10 @@ jobs:
                 "telegram_api_hash": "7245de8e747a0d6fbe11f7cc14fcc0bb",
                 "telegram_api_id": "8",
                 "telegram_app_center_id": "0",
-                "telegram_app_specific_url_scheme": "tg",
+                "telegram_app_specific_url_scheme": "mixlink",
                 "telegram_appstore_id": "0",
                 "telegram_aps_environment": "development",
-                "telegram_bundle_id": "ph.telegra.Telegraph",
+                "telegram_bundle_id": "com.dev.mix.cc",
                 "telegram_enable_icloud": False,
                 "telegram_enable_siri": False,
                 "telegram_enable_watch": True,
@@ -129,7 +158,7 @@ jobs:
               --bazel "$bazel_path"
 
       - run:
-          name: Build iOS Simulator Debug (sim_arm64) and populate R2 cache
+          name: Build iOS Simulator Debug (sim_arm64, all 6 extensions) and populate R2 cache
           no_output_timeout: 45m
           command: |
             set -euo pipefail
@@ -148,7 +177,6 @@ jobs:
             ncpu="$(sysctl -n hw.ncpu)"
             jobs=$(( ncpu > 2 ? ncpu - 1 : 2 ))
 
-            # Flags aligned with local Xcode rules_xcodeproj Debug Simulator builds (including all 6 extensions).
             "$BAZEL_PATH" --nohome_rc build //Telegram:Reza \
               --curses=no --color=no --show_progress_rate_limit=15 \
               --remote_timeout=120s \
@@ -211,30 +239,61 @@ jobs:
               --//Telegram:disableExtensions=false --//Reza/RGAppGroupIdentifier:sandboxOnly=false \
               --//Reza/RGSimpleSettings:mediaLoadingExperimentDefault=true
 
+      - flush-r2-cache
+
+  release-testflight:
+    macos:
+      xcode: << pipeline.parameters.xcode_version >>
+    resource_class: << pipeline.parameters.resource_class >>
+    environment:
+      R2_PREFIX: reza-bazel-v1
+      R2_CACHE_MAX_SIZE_GB: "16"
+      R2_DAEMON: "0"
+      BAZEL_REMOTE_CACHE: "grpc://127.0.0.1:9092"
+      RELEASE_BUILD_NUMBER: << pipeline.parameters.release_build_number >>
+    steps:
+      - setup-common-toolchain
+
       - run:
-          name: Flush bazel-remote uploads to R2 and clean temporary config
-          when: always
-          command: |
-            set -euo pipefail
-            curl -sf http://127.0.0.1:8080/status || true
-            echo ""
-            if [[ -f build-input/bazel-remote.pid ]]; then
-              pid="$(cat build-input/bazel-remote.pid)"
-              if kill -0 "$pid" 2>/dev/null; then
-                kill -TERM "$pid" || true
-                for _ in $(seq 1 60); do
-                  kill -0 "$pid" 2>/dev/null || break
-                  sleep 1
-                done
-              fi
-            fi
-            rm -rf build-input/ci build-input/configuration-repository build-input/bazel-remote.pid
+          name: Build signed MixLink IPA, verify compliance gate, and upload to TestFlight
+          no_output_timeout: 50m
+          command: bash build-system/ci/release-tf.sh
+
+      - store_artifacts:
+          path: build/artifacts
+          destination: mixlink-release
+
+      - flush-r2-cache
 
 workflows:
   reza-r2-cache:
+    when:
+      not: << pipeline.parameters.run_release_tf >>
     jobs:
       - warm-r2-cache:
           filters:
             branches:
               only:
-                - /^mixlink-iOS\/.*/
+                - mixlink-iOS/develop
+
+  mixlink-testflight-manual:
+    when: << pipeline.parameters.run_release_tf >>
+    jobs:
+      - release-testflight:
+          context:
+            - mixlink-apple-release
+          filters:
+            branches:
+              only:
+                - mixlink-iOS/master
+
+  mixlink-testflight-tag:
+    jobs:
+      - release-testflight:
+          context:
+            - mixlink-apple-release
+          filters:
+            tags:
+              only: /^v.*-tf.*/
+            branches:
+              ignore: /.*/

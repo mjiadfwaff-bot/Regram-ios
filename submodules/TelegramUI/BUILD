@@ -12,7 +12,6 @@ rgdeps = [
     "//Reza/RGNotificationRecovery:RGNotificationRecovery", # MARK: Regram
     "//Reza/RGSettingsUI:RGSettingsUI",
     "//Reza/RGLinkMetadata:RGLinkMetadata",
-    "//Reza/RGAppUpdate:RGAppUpdate", # MARK: Regram
     "//Reza/RGConfig:RGConfig",
     "//Reza/RGAPIWebSettings:RGAPIWebSettings",
     "//Reza/RGAppGroupIdentifier:RGAppGroupIdentifier",
@@ -50,7 +49,7 @@ filegroup(
     srcs = glob([
         "Sounds/**/*",
         "Resources/**/*",
-    ], exclude = ["Sounds/**/.*", "Resources/**/.*"]) + ["//Reza/RGUpdateSigner:Licenses"], # MARK: Regram
+    ], exclude = ["Sounds/**/.*", "Resources/**/.*"]),
     visibility = ["//visibility:public"],
 )
 

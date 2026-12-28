@@ -15,7 +15,7 @@
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Ukryj \"%@\"";
 "Settings.Folders.RememberLast" = "Otwórz ostatni folder";
-"Settings.Folders.RememberLast.Notice" = "Reza otworzy ostatnio używany folder po ponownym uruchomieniu lub zmianie konta";
+"Settings.Folders.RememberLast.Notice" = "MixLink otworzy ostatnio używany folder po ponownym uruchomieniu lub zmianie konta";
 
 "Settings.Folders.CompactNames" = "Mniejszy odstęp";
 "Settings.Folders.AllChatsTitle" = "Tytuł \"Wszystkie czaty\"";
@@ -83,7 +83,7 @@
 "Common.RestartRequired" = "Wymagany restart";
 "Common.RestartNow" = "Uruchom teraz ponownie";
 "Common.OpenTelegram" = "Otwórz Telegram";
-"Common.UseTelegramForPremium" = "Aby otrzymać Telegram Premium, musisz skorzystać z oficjalnej aplikacji Telegram. Po uzyskaniu Telegram Premium wszystkie jego funkcje staną się dostępne w Reza.";
+"Common.UseTelegramForPremium" = "Aby otrzymać Telegram Premium, musisz skorzystać z oficjalnej aplikacji Telegram. Po uzyskaniu Telegram Premium wszystkie jego funkcje staną się dostępne w MixLink.";
 "Common.UpdateOS" = "Wymagana aktualizacja iOS";
 
 "Message.HoldToShowOrReport" = "Przytrzymaj, aby Pokazać lub Zgłosić.";
@@ -98,7 +98,7 @@
 "ContextMenu.SelectFromUser" = "Zaznacz od autora";
 
 "Settings.ContextMenu" = "MENU KONTEKSTOWE";
-"Settings.ContextMenu.Notice" = "Wyłączone wpisy będą dostępne w podmenu „Reza”.";
+"Settings.ContextMenu.Notice" = "Wyłączone wpisy będą dostępne w podmenu „MixLink”.";
 
 
 "Settings.ChatSwipeOptions" = "Opcje przesuwania listy czatów";
@@ -142,7 +142,7 @@
 "Settings.secondsInMessages" = "Sekundy w wiadomościach";
 
 "Settings.CallConfirmation" = "Potwierdzenie połączenia";
-"Settings.CallConfirmation.Notice" = "Reza poprosi o twoje potwierdzenie przed wykonaniem połączenia.";
+"Settings.CallConfirmation.Notice" = "MixLink poprosi o twoje potwierdzenie przed wykonaniem połączenia.";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "Wykonać połączenie?";
@@ -173,7 +173,7 @@
 
 "PayWall.MessageFilter.Title" = "Filtr wiadomości";
 "PayWall.MessageFilter.Notice" = "Ukryj SPAM, promocje i irytujące wiadomości.";
-"PayWall.MessageFilter.Description" = "Utwórz listę słów kluczowych, których nie chcesz widzieć, a Reza ukryje wiadomości, które je zawierają.";
+"PayWall.MessageFilter.Description" = "Utwórz listę słów kluczowych, których nie chcesz widzieć, a MixLink ukryje wiadomości, które je zawierają.";
 
 "PayWall.Notifications.Title" = "Wyłącz @wzmianki i odpowiedzi";
 "PayWall.Notifications.Notice" = "Ukryj lub wycisz nieistotne powiadomienia.";
@@ -184,14 +184,14 @@
 "PayWall.InputToolbar.Description" = "Zastosuj i wyczyść formatowanie lub wstaw nowe wiersze jak profesjonalista.";
 
 "PayWall.AppIcons.Title" = "Unikalne ikony aplikacji";
-"PayWall.AppIcons.Notice" = "Dostosuj wygląd Reza na ekranie głównym.";
+"PayWall.AppIcons.Notice" = "Dostosuj wygląd MixLink na ekranie głównym.";
 
-"PayWall.About.Title" = "O Reza Pro";
-"PayWall.About.Notice" = "Bezpłatna wersja Reza oferuje dziesiątki funkcji i ulepszeń w stosunku do aplikacji Telegram. Innowacje i synchronizacja Reza z miesięcznymi aktualizacjami Telegram to ogromny wysiłek, który wymaga dużo czasu i drogiego sprzętu.\n\nReza to aplikacja typu open source, która szanuje twoją prywatność i nie przeszkadza ci reklamami. Subskrybując Reza Pro uzyskujesz dostęp do ekskluzywnych funkcji i wspierasz niezależnego programistę.";
+"PayWall.About.Title" = "O MixLink Settings";
+"PayWall.About.Notice" = "Bezpłatna wersja MixLink oferuje dziesiątki funkcji i ulepszeń w stosunku do aplikacji Telegram. Innowacje i synchronizacja MixLink z miesięcznymi aktualizacjami Telegram to ogromny wysiłek, który wymaga dużo czasu i drogiego sprzętu.\n\nMixLink to aplikacja typu open source, która szanuje twoją prywatność i nie przeszkadza ci reklamami. Subskrybując MixLink Settings uzyskujesz dostęp do ekskluzywnych funkcji i wspierasz niezależnego programistę.";
 /* DO NOT TRANSLATE */
-"PayWall.About.Signature" = "@Kylmakalle";
+"PayWall.About.Signature" = "MixLink";
 /* DO NOT TRANSLATE */
-"PayWall.About.SignatureURL" = "https://t.me/Kylmakalle";
+"PayWall.About.SignatureURL" = "https://mixlink.cc";
 
 "PayWall.ProSupport.Title" = "Problemy z płatnością?";
 "PayWall.ProSupport.Contact" = "Nie martw się!";
@@ -199,8 +199,8 @@
 "PayWall.RestorePurchases" = "Przywróć zakup";
 "PayWall.Terms" = "Warunki korzystania z usługi";
 "PayWall.Privacy" = "Polityka prywatności";
-"PayWall.Notice.Markdown" = "Subskrybując Reza Pro akceptujesz [Warunki korzystania z usługi](%1$@) i [Politykę prywatności](%2$@) Reza.";
-"PayWall.Notice.Raw" = "Subskrybując Reza Pro akceptujesz Warunki korzystania z usługi i Politykę prywatności Reza.";
+"PayWall.Notice.Markdown" = "Subskrybując MixLink Settings akceptujesz [Warunki korzystania z usługi](%1$@) i [Politykę prywatności](%2$@) MixLink.";
+"PayWall.Notice.Raw" = "Subskrybując MixLink Settings akceptujesz Warunki korzystania z usługi i Politykę prywatności MixLink.";
 
 "PayWall.Button.OpenPro" = "Używaj funkcji Pro";
 "PayWall.Button.Purchasing" = "Kupowanie…";

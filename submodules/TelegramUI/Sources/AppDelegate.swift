@@ -11,7 +11,6 @@ import RGLogging
 import RGStrings
 import RGSimpleSettings
 import RGAppGroupIdentifier
-import RGAppUpdate // MARK: Regram
 import RGNotificationRecovery // MARK: Regram
 import UIKit
 import SwiftSignalKit
@@ -471,10 +470,8 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         let resetCoordinator = RGLaunchResetCoordinator()
         if resetCoordinator.request != nil {
             self.rgLaunchResetCoordinator = resetCoordinator
-            RGAppUpdater.cancelForDataReset()
             return true
         }
-        RGAppUpdater.shared.start()
         //
 
         hostView.containerView.layer.addSublayer(MetalEngine.shared.rootLayer)
@@ -1602,8 +1599,6 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
 
                     self.mainWindow.debugAction = nil
                     self.mainWindow.viewController = context.rootController
-                    // MARK: Regram — a prompt emitted before the account root mounted must not be lost.
-                    Task { @MainActor in RGAppUpdater.shared.refreshPrompt() }
                     
                     #if DEBUG
                     if firstTime {
@@ -3663,13 +3658,6 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
     }
     
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
-        // MARK: Regram — keep the system completion until the transfer delegate has persisted its result.
-        if self.rgLaunchResetCoordinator != nil {
-            RGAppUpdater.cancelForDataReset()
-            completionHandler()
-            return
-        }
-        if RGAppUpdater.shared.handleBackgroundDownloadEvents(identifier: identifier, completion: completionHandler) { return }
         completionHandler()
     }
     

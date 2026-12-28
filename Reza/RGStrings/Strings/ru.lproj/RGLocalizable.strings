@@ -18,7 +18,7 @@
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Скрыть \"%@\"";
 "Settings.Folders.RememberLast" = "Открывать последнюю папку";
-"Settings.Folders.RememberLast.Notice" = "Reza откроет последнюю использованную папку после перезапуска или переключения учетной записи";
+"Settings.Folders.RememberLast.Notice" = "MixLink откроет последнюю использованную папку после перезапуска или переключения учетной записи";
 
 "Settings.Folders.CompactNames" = "Уменьшенные расстояния";
 "Settings.Folders.AllChatsTitle" = "Название \"Все чаты\"";
@@ -44,7 +44,7 @@
 /* Do not translate */
 "Settings.Translation.Backend.gtranslate" = "GTranslate";
 "Settings.Translation.Backend.system" = "Система";
-"Settings.Translation.Backend.Notice" = "Reza будет использовать %@, если выбранный сервис перевода недоступен.";
+"Settings.Translation.Backend.Notice" = "MixLink будет использовать %@, если выбранный сервис перевода недоступен.";
 
 "Settings.Transcription.Header" = "ГОЛОС В ТЕКСТ";
 "Settings.Transcription.Backend" = "Сервис";
@@ -52,7 +52,7 @@
 "Settings.Transcription.Backend.default" = "Telegram";
 /* Do not translate */
 "Settings.Transcription.Backend.apple" = "Apple";
-"Settings.Transcription.Backend.Notice" = "Reza будет использовать %@, если выбранный сервис транскрипции недоступен.";
+"Settings.Transcription.Backend.Notice" = "MixLink будет использовать %@, если выбранный сервис транскрипции недоступен.";
 
 "Stories.Warning.Author" = "Автор";
 "Stories.Warning.ViewStory" = "Просмотреть историю?";
@@ -101,7 +101,7 @@
 "Common.RestartRequired" = "Необходим перезапуск";
 "Common.RestartNow" = "Перезапустить Сейчас";
 "Common.OpenTelegram" = "Открыть Telegram";
-"Common.UseTelegramForPremium" = "Обратите внимание, что для получения Telegram Premium, вы должны использовать официальное приложение Telegram. Как только вы получите Telegram Premium, все его функции станут доступны в Reza.";
+"Common.UseTelegramForPremium" = "Обратите внимание, что для получения Telegram Premium, вы должны использовать официальное приложение Telegram. Как только вы получите Telegram Premium, все его функции станут доступны в MixLink.";
 "Common.UpdateOS" = "Требуется обновление iOS";
 "Common.KnowWhatYouDo" = "Пожалуйста, меняйте эти настройки только если вы знаете, что они делают.";
 
@@ -117,7 +117,7 @@
 "ContextMenu.SelectFromUser" = "Выбрать от Автора";
 
 "Settings.ContextMenu" = "КОНТЕКСТНОЕ МЕНЮ";
-"Settings.ContextMenu.Notice" = "Выключенные пункты будут доступны в подменю «Reza».";
+"Settings.ContextMenu.Notice" = "Выключенные пункты будут доступны в подменю «MixLink».";
 
 
 "Settings.ChatSwipeOptions" = "Опции чатов при свайпе";
@@ -161,7 +161,7 @@
 "Settings.secondsInMessages" = "Секунды в Сообщениях";
 
 "Settings.CallConfirmation" = "Подтверждение вызова";
-"Settings.CallConfirmation.Notice" = "Reza запросит подтверждение перед совершением звонка.";
+"Settings.CallConfirmation.Notice" = "MixLink запросит подтверждение перед совершением звонка.";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "Позвонить?";
@@ -192,7 +192,7 @@
 
 "PayWall.MessageFilter.Title" = "Фильтр сообщений";
 "PayWall.MessageFilter.Notice" = "Скрывает навязчивые сообщения со СПАМом или рекламой.";
-"PayWall.MessageFilter.Description" = "Создайте список ключевых слов, которые вы не хотите встречать, и Reza скроет содержащие их сообщения.";
+"PayWall.MessageFilter.Description" = "Создайте список ключевых слов, которые вы не хотите встречать, и MixLink скроет содержащие их сообщения.";
 
 "PayWall.Notifications.Title" = "Отключение @тэгов и ответов";
 "PayWall.Notifications.Notice" = "Скрывает или приглушает неважные уведомления.";
@@ -203,14 +203,14 @@
 "PayWall.InputToolbar.Description" = "Применяйте и очищайте форматирование, переносите абзацы как Pro.";
 
 "PayWall.AppIcons.Title" = "Уникальные иконки приложения";
-"PayWall.AppIcons.Notice" = "Настройка внешнего вида Reza на главном экране.";
+"PayWall.AppIcons.Notice" = "Настройка внешнего вида MixLink на главном экране.";
 
-"PayWall.About.Title" = "О Reza Pro";
-"PayWall.About.Notice" = "Бесплатная версия Reza предлагает десятки функций и улучшений по сравнению с приложением Telegram. Новые функции и синхронизация Reza с ежемесячными обновлениями Telegram — это огромные усилия, требующие много времени и дорогой техники.\n\nReza — это приложение с открытым исходным кодом, которое уважает вашу конфиденциальность и не беспокоит вас рекламой. Подписываясь на Reza Pro, вы получаете доступ к эксклюзивным функциям и поддерживаете независимого разработчика.";
+"PayWall.About.Title" = "О MixLink Settings";
+"PayWall.About.Notice" = "Бесплатная версия MixLink предлагает десятки функций и улучшений по сравнению с приложением Telegram. Новые функции и синхронизация MixLink с ежемесячными обновлениями Telegram — это огромные усилия, требующие много времени и дорогой техники.\n\nMixLink — это приложение с открытым исходным кодом, которое уважает вашу конфиденциальность и не беспокоит вас рекламой. Подписываясь на MixLink Settings, вы получаете доступ к эксклюзивным функциям и поддерживаете независимого разработчика.";
 /* DO NOT TRANSLATE */
-"PayWall.About.Signature" = "@Kylmakalle";
+"PayWall.About.Signature" = "MixLink";
 /* DO NOT TRANSLATE */
-"PayWall.About.SignatureURL" = "https://t.me/Kylmakalle";
+"PayWall.About.SignatureURL" = "https://mixlink.cc";
 
 "PayWall.ProSupport.Title" = "Проблемы с оплатой?";
 "PayWall.ProSupport.Contact" = "Не беда!";
@@ -218,8 +218,8 @@
 "PayWall.RestorePurchases" = "Восстановить покупки";
 "PayWall.Terms" = "Условия использования";
 "PayWall.Privacy" = "Политика конфиденциальности";
-"PayWall.Notice.Markdown" = "Подписываясь на Reza Pro, вы соглашаетесь с [Условиями использования Reza](%1$@) и [Политикой конфиденциальности](%2$@).";
-"PayWall.Notice.Raw" = "Подписываясь на Reza Pro, вы соглашаетесь с Условиями использования и Политикой конфиденциальности Reza.";
+"PayWall.Notice.Markdown" = "Подписываясь на MixLink Settings, вы соглашаетесь с [Условиями использования MixLink](%1$@) и [Политикой конфиденциальности](%2$@).";
+"PayWall.Notice.Raw" = "Подписываясь на MixLink Settings, вы соглашаетесь с Условиями использования и Политикой конфиденциальности MixLink.";
 
 "PayWall.Button.OpenPro" = "Pro функции";
 "PayWall.Button.Purchasing" = "Покупка...";

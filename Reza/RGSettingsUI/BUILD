@@ -25,7 +25,6 @@ swift_library(
         "//Reza/RGLogging:RGLogging",
         "//Reza/RGSimpleSettings:RGSimpleSettings",
         "//Reza/RGTranscription:RGTranscription",
-        "//Reza/RGAppUpdate:RGAppUpdate",
         "//Reza/RGGTranslate:RGGTranslate",
         "//Reza/RGStrings:RGStrings",
 #        "//Reza/RGAPI:RGAPI",

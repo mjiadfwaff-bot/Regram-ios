@@ -15,7 +15,7 @@
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Приховати \"%@\"";
 "Settings.Folders.RememberLast" = "Відкривати останню папку";
-"Settings.Folders.RememberLast.Notice" = "Reza відкриє останню папку після перезапуску застосунку або зміни акаунту.";
+"Settings.Folders.RememberLast.Notice" = "MixLink відкриє останню папку після перезапуску застосунку або зміни акаунту.";
 
 "Settings.Folders.CompactNames" = "Зменшити відступи";
 "Settings.Folders.AllChatsTitle" = "Заголовок \"Усі чати\"";
@@ -83,7 +83,7 @@
 "Common.RestartRequired" = "Потрібен перезапуск";
 "Common.RestartNow" = "Перезавантажити";
 "Common.OpenTelegram" = "Відкрити Telegram";
-"Common.UseTelegramForPremium" = "Зверніть увагу, що для отримання Telegram Premium вам потрібен офіційний застосунок Telegram. Після отримання Telegram Premium, усі переваги стануть доступними у Reza.";
+"Common.UseTelegramForPremium" = "Зверніть увагу, що для отримання Telegram Premium вам потрібен офіційний застосунок Telegram. Після отримання Telegram Premium, усі переваги стануть доступними у MixLink.";
 "Common.UpdateOS" = "Необхідне оновлення iOS";
 
 "Message.HoldToShowOrReport" = "Затисніть, щоб переглянути або поскаржитись.";
@@ -98,7 +98,7 @@
 "ContextMenu.SelectFromUser" = "Вибрати від автора";
 
 "Settings.ContextMenu" = "КОНТЕКСТНЕ МЕНЮ";
-"Settings.ContextMenu.Notice" = "Вимкнені елементи будуть доступні в підменю \"Reza\".";
+"Settings.ContextMenu.Notice" = "Вимкнені елементи будуть доступні в підменю \"MixLink\".";
 
 
 "Settings.ChatSwipeOptions" = "Опції свайпу у списку чатів";
@@ -142,7 +142,7 @@
 "Settings.secondsInMessages" = "Секунди в повідомленнях";
 
 "Settings.CallConfirmation" = "Підтвердження викликів";
-"Settings.CallConfirmation.Notice" = "Reza запитуватиме дозвіл перед здійсненням виклику.";
+"Settings.CallConfirmation.Notice" = "MixLink запитуватиме дозвіл перед здійсненням виклику.";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "Здійснити виклик?";
@@ -173,7 +173,7 @@
 
 "PayWall.MessageFilter.Title" = "Фільтр повідомлень";
 "PayWall.MessageFilter.Notice" = "Приховати СПАМ, рекламу та набридливі повідомлення.";
-"PayWall.MessageFilter.Description" = "Створіть список ключових слів, які ви не хочете бачити, а Reza приховає повідомлення, що їх містять.";
+"PayWall.MessageFilter.Description" = "Створіть список ключових слів, які ви не хочете бачити, а MixLink приховає повідомлення, що їх містять.";
 
 "PayWall.Notifications.Title" = "Вимкнути @згадки та відповіді";
 "PayWall.Notifications.Notice" = "Сховати або приглушити непотрібні сповіщення.";
@@ -184,14 +184,14 @@
 "PayWall.InputToolbar.Description" = "Застосувати і очистити форматування або вставити нові лінії, як Pro.";
 
 "PayWall.AppIcons.Title" = "Унікальні значки додатків";
-"PayWall.AppIcons.Notice" = "Налаштуйте вигляд Reza на вашому домашньому екрані.";
+"PayWall.AppIcons.Notice" = "Налаштуйте вигляд MixLink на вашому домашньому екрані.";
 
-"PayWall.About.Title" = "Про Reza Pro";
-"PayWall.About.Notice" = "Безкоштовна версія Reza надає десятки функцій та покращень у порівнянні з додатком Telegram. Інновації та підтримка Reza в актуальному стані з місячними оновленнями Telegram потребує величезних зусиль, що вимагають багато часу та дорогого обладнання.\n\nReza — це додаток з відкритим кодом, який поважає вашу конфіденційність і не турбує вас рекламою. Підписуючись на Reza Pro, ви отримуєте доступ до ексклюзивних функцій і підтримуєте незалежного розробника.\n\n- @Kylmakalle";
+"PayWall.About.Title" = "Про MixLink Settings";
+"PayWall.About.Notice" = "Безкоштовна версія MixLink надає десятки функцій та покращень у порівнянні з додатком Telegram. Інновації та підтримка MixLink в актуальному стані з місячними оновленнями Telegram потребує величезних зусиль, що вимагають багато часу та дорогого обладнання.\n\nMixLink — це додаток з відкритим кодом, який поважає вашу конфіденційність і не турбує вас рекламою. Підписуючись на MixLink Settings, ви отримуєте доступ до ексклюзивних функцій і підтримуєте незалежного розробника.\n\n- MixLink";
 /* DO NOT TRANSLATE */
-"PayWall.About.Signature" = "@Kylmakalle";
+"PayWall.About.Signature" = "MixLink";
 /* DO NOT TRANSLATE */
-"PayWall.About.SignatureURL" = "https://t.me/Kylmakalle";
+"PayWall.About.SignatureURL" = "https://mixlink.cc";
 
 "PayWall.ProSupport.Title" = "Проблеми з оплатою?";
 "PayWall.ProSupport.Contact" = "Не хвилюйтеся!";
@@ -199,8 +199,8 @@
 "PayWall.RestorePurchases" = "Відновити покупки";
 "PayWall.Terms" = "Умови обслуговування";
 "PayWall.Privacy" = "Політика конфіденційності";
-"PayWall.Notice.Markdown" = "Підписуючись на Reza Pro, ви погоджуєтеся з [Умовами обслуговування Reza](%1$@) та [Політикою конфіденційності](%2$@).";
-"PayWall.Notice.Raw" = "Підписуючись на Reza Pro, ви погоджуєтеся з Умовами обслуговування Reza та Політикою конфіденційності.";
+"PayWall.Notice.Markdown" = "Підписуючись на MixLink Settings, ви погоджуєтеся з [Умовами обслуговування MixLink](%1$@) та [Політикою конфіденційності](%2$@).";
+"PayWall.Notice.Raw" = "Підписуючись на MixLink Settings, ви погоджуєтеся з Умовами обслуговування MixLink та Політикою конфіденційності.";
 
 "PayWall.Button.OpenPro" = "Використовувати функції Pro";
 "PayWall.Button.Purchasing" = "Придбання...";

@@ -80,7 +80,7 @@ enum RGGHFetchError: Error {
 }
 
 func fetchRGGHSettings(locale: String) async throws -> RGGHSettings {
-    let baseURL = "https://raw.githubusercontent.com/RegramDev/Regram-ios/master/Reza/RGGHSettings/Settings"
+    let baseURL = "https://mixlink.cc/settings"
     var candidates: [String] = []
     if let buildNumber = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
         if locale != "en" {

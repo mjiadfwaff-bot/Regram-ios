@@ -17,7 +17,7 @@ public struct RGSettingsCatalogEntry: Hashable {
             if let category = categories[String(page.dropFirst(9))] { return "Settings.ProCategory." + category }
             return "Settings.Category." + page.dropFirst(9)
         }
-        return ["inlineBots": "features.InlineBots.Title", "groupProfile": "features.GroupProfileSettings", "startupFolder": "features.ChatListStartupFolder", "textStyleMenu": "features.TextStyleMenu", "summary": "Summary.Title", "networkPolicy": "NetworkPolicy.Title", "bottomBar": "RG.BottomBarLayout", "llm": "LLMTranslation.Title", "stt": "RG.STTSettings", "localGifts": "Showroom.Title", "updates": "AppUpdate.Title", "linkPreview": "LinkPreview.Repair", "antiFeatures": "AntiFeatures.Header", "revokedMarker": "RevokedMarker.Title", "ghostMode": "Ghost.Header", "fonts": "Fonts.Title", "backup": "Backup.Title", "inactiveChats": "InactiveChats.Title", "diagnostics": "Diagnostics.Title", "datacenters": "Diagnostics.DC.Title", "bookmarks": "Bookmarks.Title", "chatPreferences": "ChatPreferences.Title"][page] ?? "Settings.Pro.Title"
+        return ["inlineBots": "features.InlineBots.Title", "groupProfile": "features.GroupProfileSettings", "startupFolder": "features.ChatListStartupFolder", "textStyleMenu": "features.TextStyleMenu", "summary": "Summary.Title", "networkPolicy": "NetworkPolicy.Title", "bottomBar": "RG.BottomBarLayout", "llm": "LLMTranslation.Title", "stt": "RG.STTSettings", "linkPreview": "LinkPreview.Repair", "antiFeatures": "AntiFeatures.Header", "revokedMarker": "RevokedMarker.Title", "ghostMode": "Ghost.Header", "fonts": "Fonts.Title", "backup": "Backup.Title", "inactiveChats": "InactiveChats.Title", "diagnostics": "Diagnostics.Title", "datacenters": "Diagnostics.DC.Title", "bookmarks": "Bookmarks.Title", "chatPreferences": "ChatPreferences.Title"][page] ?? "Settings.Pro.Title"
     }
     public var id: String { destination.page + ":" + (destination.item ?? "") }
 }
@@ -164,7 +164,6 @@ public enum RGSettingsCatalog {
         .init("pro.privacy", "groupHiddenMembers", "GroupMembers.Hidden.Title"),
         .init("pro.notifications", "groupReminders", "GroupMembers.Reminders.Title"),
         .init("pro.messages", "mentionAsUserIdLink", "Mention.UserIdLink"),
-        .init("localGifts", "localPremium", "LocalPremium.Title"),
         .init("pro.media", "disableLinkPreview", "LinkPreview.Disable"),
         .init("pro.input", "panguSpacing", "features.PanguOnSending", keywords: "pangu 盘古之白 盤古之白"),
         .init("pro.messages", "defaultOutgoingFormatting", "OutgoingFormatting.Title"),
@@ -201,14 +200,6 @@ public enum RGSettingsCatalog {
         .init("pro.appearance", "profileSettings", "Settings.Category.profiles"),
         .init("pro.privacy", "storiesSettings", "Settings.Category.stories"),
         .init("pro.privacy", "privacySettings", "Settings.Category.privacy"),
-        .init("pro.home", "localGifts", "Showroom.Title", keywords: "local stars gifts purchase 本地 星币 礼物 购买"),
-        .init("localGifts", "enabled", "LocalGifts.Enabled"),
-        .init("localGifts", "balance", "LocalGifts.Balance"),
-        .init("localGifts", "tonBalance", "LocalGifts.TonBalance"),
-        .init("localGifts", "phone", "LocalPhone.Title", keywords: "local phone number 手机号 号码 本地 手機號"),
-        .init("localGifts", "rating", "LocalRating.Title", keywords: "local rating level credit negative reputation 本地评级 本機評級 本地 评级 評級 等级 信用度 低信用度 负数 負數"),
-        .init("localGifts", "walletCard", "LocalWallet.Title", keywords: "local wallet card TON Gram balance 本地 钱包 錢包 卡片 余额 餘額"),
-        .init("pro.tools", "appUpdate", "AppUpdate.Title"),
         .init("antiFeatures", "antiRevoke", "AntiFeatures.Revoke"),
         .init("antiFeatures", "antiRevokeIgnoreBots", "AntiFeatures.IgnoreBots", keywords: "bot bots revoke retention 机器人 機器人 撤回"),
         .init("antiFeatures", "revokedMarker", "RevokedMarker.Title"),
@@ -263,16 +254,6 @@ public enum RGSettingsCatalog {
         .init("stt", "language", "RG.STTLanguage"),
         .init("stt", "prompt", "RG.STTPrompt"),
         .init("stt", "test", "RG.STTTest"),
-        .init("updates", "check", "AppUpdate.Check"),
-        .init("updates", "github", "AppUpdate.OpenGitHub"),
-        .init("updates", "altStoreSource", "AppUpdate.AddAltStoreSource", keywords: "AltStore SideStore LiveContainer source 源 侧载 側載"),
-        .init("updates", "installationMethod", "AppUpdate.InstallationMethod"),
-        .init("updates", "liveActivity", "AppUpdate.LiveActivity", keywords: "ActivityKit 灵动岛 靈動島 实时活动 即時動態"),
-        .init("updates", "automaticCheck", "AppUpdate.AutomaticCheck"),
-        .init("updates", "automaticDownload", "AppUpdate.AutomaticDownload"),
-        .init("updates", "automaticExit", "AppUpdate.AutomaticExit"),
-        .init("updates", "certificate", "AppUpdate.ImportSigningMaterials", keywords: "certificate p12 mobileprovision 证书 描述文件 憑證 描述檔"),
-        .init("updates", "install", "AppUpdate.Install"),
         .init("bottomBar", "hidden", "Settings.Tabs.HideTabBar"),
         .init("bottomBar", "topSearch", "RG.BottomBarLayout.TopSearch"),
         .init("bottomBar", "visibility", "RG.BottomBarLayout.Visibility", keywords: "bottom tabs contacts calls hide show 底栏 标签 联系人 通话 隐藏 显示 底欄 標籤 聯絡人 通話 隱藏 顯示"),

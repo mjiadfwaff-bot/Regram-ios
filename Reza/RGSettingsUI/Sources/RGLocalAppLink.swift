@@ -4,7 +4,7 @@ import Foundation
 public func rgLocalAppLinkPath(_ url: URL, appSpecificScheme: String) -> String? {
     guard let scheme = url.scheme?.lowercased(), let host = url.host?.lowercased(),
           url.user == nil, url.password == nil, url.port == nil else { return nil }
-    let localSchemes = ["reza", "rg", "regram"]
+    let localSchemes = ["mixlink"]
     guard scheme == "tg" || localSchemes.contains(scheme) || (scheme != "sg" && scheme == appSpecificScheme.lowercased()) else { return nil }
     let parts = url.pathComponents.filter { $0 != "/" }
     let route: String

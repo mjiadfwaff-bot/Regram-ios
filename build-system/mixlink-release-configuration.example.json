@@ -1,0 +1,14 @@
+{
+	"bundle_id": "com.mixlink.app",
+	"api_id": "YOUR_PROD_TELEGRAM_API_ID",
+	"api_hash": "YOUR_PROD_TELEGRAM_API_HASH",
+	"team_id": "YOUR_PROD_APPLE_TEAM_ID",
+	"is_internal_build": "false",
+	"is_appstore_build": "true",
+	"appstore_id": "YOUR_APPSTORE_APP_ID_OR_0",
+	"app_specific_url_scheme": "mixlink",
+	"premium_iap_product_id": "",
+	"enable_siri": false,
+	"enable_icloud": false,
+	"rg_config": ""
+}

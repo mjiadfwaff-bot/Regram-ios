@@ -89,7 +89,7 @@
 "Common.RestartRequired" = "需要重新啟動";
 "Common.RestartNow" = "立即重啟";
 "Common.OpenTelegram" = "開啟 Telegram";
-"Common.UseTelegramForPremium" = "要獲得 Telegram Premium，您必須使用官方 Telegram App。一旦您擁有 Telegram Premium，其所有功能都將在 Reza 中可用。";
+"Common.UseTelegramForPremium" = "要獲得 Telegram Premium，您必須使用官方 Telegram App。一旦您擁有 Telegram Premium，其所有功能都將在 紙灰機 中可用。";
 "Common.UpdateOS" = "需要 iOS 更新";
 
 "Message.HoldToShowOrReport" = "按住以顯示訊息或報告";
@@ -105,7 +105,7 @@
 
 "Settings.ContextMenu" = "內容選單";
 "Settings.ContextMenu.Customize" = "自訂選單";
-"Settings.ContextMenu.Notice" = "關閉後隱藏，長按拖動排序。這裡只列出 Reza 的常用操作，以及目前帳號實際出現過的其他選單項目，不包含診斷項目或空白佔位。";
+"Settings.ContextMenu.Notice" = "關閉後隱藏，長按拖動排序。這裡只列出 紙灰機 的常用操作，以及目前帳號實際出現過的其他選單項目，不包含診斷項目或空白佔位。";
 
 
 "Settings.ChatSwipeOptions" = "對話列表滑動選項";
@@ -150,7 +150,7 @@
 "Settings.secondsInMessages" = "消息中的秒數";
 
 "Settings.CallConfirmation" = "撥號確認";
-"Settings.CallConfirmation.Notice" = "Reza 在撥打電話之前會要求您確認。";
+"Settings.CallConfirmation.Notice" = "紙灰機 在撥打電話之前會要求您確認。";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "打電話？";
@@ -182,7 +182,7 @@
 
 "PayWall.MessageFilter.Title" = "訊息過濾器";
 "PayWall.MessageFilter.Notice" = "隱藏 SPAM、促銷和煩人的訊息。";
-"PayWall.MessageFilter.Description" = "建立一個不想看到的關鍵字列表，Reza 將隱藏包含這些關鍵字的訊息。";
+"PayWall.MessageFilter.Description" = "建立一個不想看到的關鍵字列表，紙灰機 將隱藏包含這些關鍵字的訊息。";
 
 "PayWall.Notifications.Title" = "禁用 @提及和回覆";
 "PayWall.Notifications.Notice" = "隱藏或靜音不重要的通知。";
@@ -193,14 +193,14 @@
 "PayWall.InputToolbar.Description" = "像專業人士一樣應用或清除格式化，或插入新行。";
 
 "PayWall.AppIcons.Title" = "獨特的應用圖標";
-"PayWall.AppIcons.Notice" = "自訂 Reza 在您的主屏幕上的外觀。";
+"PayWall.AppIcons.Notice" = "自訂 紙灰機 在您的主屏幕上的外觀。";
 
-"PayWall.About.Title" = "關於 Reza Pro";
-"PayWall.About.Notice" = "Reza 免費版本提供比 Telegram 應用更多的功能和改進。創新和保持 Reza 與 Telegram 更新同步是一項巨大的努力，需要大量的時間和昂貴的硬體。\n\nReza 是一個尊重您隱私且不會打擾您廣告的開源應用。訂閱 Reza Pro，您可以訪問獨家功能並支持獨立開發者。";
+"PayWall.About.Title" = "關於 紙灰機設定";
+"PayWall.About.Notice" = "紙灰機 免費版本提供比 Telegram 應用更多的功能和改進。創新和保持 紙灰機 與 Telegram 更新同步是一項巨大的努力，需要大量的時間和昂貴的硬體。\n\n紙灰機 是一個尊重您隱私且不會打擾您廣告的開源應用。訂閱 紙灰機設定，您可以訪問獨家功能並支持獨立開發者。";
 /* DO NOT TRANSLATE */
-"PayWall.About.Signature" = "@Kylmakalle";
+"PayWall.About.Signature" = "MixLink";
 /* DO NOT TRANSLATE */
-"PayWall.About.SignatureURL" = "https://t.me/Kylmakalle";
+"PayWall.About.SignatureURL" = "https://mixlink.cc";
 
 "PayWall.ProSupport.Title" = "支付問題？";
 "PayWall.ProSupport.Contact" = "不用擔心！";
@@ -208,8 +208,8 @@
 "PayWall.RestorePurchases" = "恢復購買";
 "PayWall.Terms" = "服務條款";
 "PayWall.Privacy" = "隱私政策";
-"PayWall.Notice.Markdown" = "通過訂閱 Reza Pro，您同意[Reza 服務條款](%1$@)和[隱私政策](%2$@)。";
-"PayWall.Notice.Raw" = "通過訂閱 Reza Pro，您同意 Reza 服務條款和隱私政策。";
+"PayWall.Notice.Markdown" = "通過訂閱 紙灰機設定，您同意[紙灰機 服務條款](%1$@)和[隱私政策](%2$@)。";
+"PayWall.Notice.Raw" = "通過訂閱 紙灰機設定，您同意 紙灰機 服務條款和隱私政策。";
 
 "PayWall.Button.OpenPro" = "使用 Pro 功能";
 "PayWall.Button.Purchasing" = "購買中……";
@@ -293,7 +293,7 @@
 /* Per-chat anti-revoke */
 "AntiRevoke.PerChat.Title" = "防收回";
 "AntiRevoke.PerChat.Notice" = "開啟後，此對話中被收回的訊息會保留下來，並標記為已刪除。";
-"AntiRevoke.PerChat.AllChats" = "已對所有對話開啟防收回，可在 Reza Pro →「防刪除與限制解除」中變更。";
+"AntiRevoke.PerChat.AllChats" = "已對所有對話開啟防收回，可在 紙灰機設定 →「防刪除與限制解除」中變更。";
 "AntiRevoke.PerChat.AllChatsNotice" = "已開啟全域防收回，關閉此開關可僅對此對話停用防收回。";
 "AntiRevoke.Chats.Title" = "防收回的對話";
 "AntiRevoke.Chats.Notice" = "這些對話中被收回的訊息會保留下來，並標記為已刪除。左滑可移除，點擊可查看資料。";
@@ -375,13 +375,13 @@
 "Fonts.Storage.Downloads" = "已下載";
 "Fonts.ClearDownloads" = "清理已下載字型";
 "Fonts.ClearDownloads.Notice" = "清理已下載字型，並將內建字型選擇恢復為系統字型？自行匯入的字型檔案會保留。";
-"Settings.Search.Pro" = "Reza Pro 中的相關設定";
+"Settings.Search.Pro" = "紙灰機設定 中的相關設定";
 "Fonts.Preview.Download" = "下載後顯示此字型預覽";
 
 "Backup.Title" = "設定備份";
 "Backup.Export" = "匯出所選設定";
 "Backup.Import" = "匯入設定檔案";
-"Backup.Notice" = "備份 Reza 設定、規則、字型選擇及相關導覽選項，不包含登入工作階段和字型檔案。匯入後先預覽，再選擇還原。";
+"Backup.Notice" = "備份 紙灰機 設定、規則、字型選擇及相關導覽選項，不包含登入工作階段和字型檔案。匯入後先預覽，再選擇還原。";
 "Backup.Categories" = "設定分類";
 "Backup.Category.appearance" = "外觀與導覽";
 "Backup.Category.messages" = "訊息與輸入";
@@ -397,7 +397,7 @@
 "Backup.Reset" = "重設所選分類";
 "Backup.Reset.Notice" = "所選分類恢復預設值，不會清除聊天訊息或登入工作階段。";
 "Backup.Error" = "無法匯入或匯出設定";
-"Backup.Error.Notice" = "請選擇不超過 2 MB 的有效 Reza 設定 JSON 檔案。不支援的版本、錯誤類型或超出範圍的值會被拒絕。";
+"Backup.Error.Notice" = "請選擇不超過 2 MB 的有效 紙灰機 設定 JSON 檔案。不支援的版本、錯誤類型或超出範圍的值會被拒絕。";
 "Backup.Restore.Notice" = "使用預覽中的設定覆蓋所選分類？其他分類會保留。";
 "Backup.Done" = "設定已更新，重新啟動應用程式可重新整理所有已開啟的頁面。";
 "ChatPreferences.Title" = "對話個別設定";
@@ -476,7 +476,7 @@
 "MediaMetadata.NotDownloaded" = "媒體完整下載後才能顯示部分資訊。";
 
 "JoinFolder.Setting" = "加入群組或頻道後選擇對話盒";
-"JoinFolder.Setting.Notice" = "加入群組或頻道後，Reza 會提示你將其加入某個對話盒。";
+"JoinFolder.Setting.Notice" = "加入群組或頻道後，紙灰機 會提示你將其加入某個對話盒。";
 "JoinFolder.Picker.Title" = "將「%@」加入對話盒";
 "JoinFolder.Unavailable" = "無法加入此聊天，對話盒可能已被刪除或已達聊天數量上限。請整理對話盒後再試。";
 "DoubleTap.Action" = "點兩下訊息動作";
@@ -515,9 +515,9 @@
 "ProfileBadge.developer" = "開發者";
 "ProfileBadge.coreTester" = "核心測試";
 "ProfileBadge.sponsor" = "贊助者";
-"ProfileBadge.developer.Info" = "Reza 開發者。";
-"ProfileBadge.coreTester.Info" = "參與 Reza 核心功能測試。";
-"ProfileBadge.sponsor.Info" = "支持 Reza 開發的贊助者。";
+"ProfileBadge.developer.Info" = "紙灰機 開發者。";
+"ProfileBadge.coreTester.Info" = "參與 紙灰機 核心功能測試。";
+"ProfileBadge.sponsor.Info" = "支持 紙灰機 開發的贊助者。";
 
 "LLMTranslation.Title" = "LLM 翻譯";
 "LLMTranslation.Format" = "API 格式";
@@ -551,31 +551,31 @@
 // MARK: Regram — QR request diagnostics and certificate updates.
 "QrLogin.RequestTimedOut" = "登入權杖請求逾時，請檢查 Telegram 網路連線或代理後重試。";
 "QrLogin.RequestError" = "Telegram 拒絕了登入權杖請求：%1$@";
-"AppUpdate.Title" = "Reza 更新";
+"AppUpdate.Title" = "紙灰機 更新";
 "AppUpdate.CurrentVersion" = "目前版本";
 "AppUpdate.Check" = "檢查更新";
 "AppUpdate.Checking" = "正在檢查更新…";
-"AppUpdate.Available" = "發現 Reza 新版本";
+"AppUpdate.Available" = "發現 紙灰機 新版本";
 "AppUpdate.UpToDate" = "目前已是最新版本";
 "AppUpdate.Downloading" = "正在下載更新…";
 "AppUpdate.Signing" = "正在使用你的憑證簽名…";
 "AppUpdate.PreparingInstall" = "正在準備安裝…";
 "AppUpdate.Ready" = "更新已準備好，可以安裝";
-"AppUpdate.InstallRequested" = "已請求安裝，請確認 iOS 提示，完成後重新開啟 Reza。";
+"AppUpdate.InstallRequested" = "已請求安裝，請確認 iOS 提示，完成後重新開啟 紙灰機。";
 "AppUpdate.Prepare" = "下載並簽名更新";
 "AppUpdate.Install" = "安裝更新";
 "AppUpdate.Cancel" = "取消";
 "AppUpdate.Later" = "稍後";
 "AppUpdate.AutomaticCheck" = "自動檢查更新";
 "AppUpdate.AutomaticPrepare" = "自動下載並簽名";
-"AppUpdate.AutomaticNotice" = "開啟 Reza 時檢查 GitHub Releases，每六小時最多一次。啟用自動下載後，點擊更新即可在背景下載並簽署，準備完成後再確認安裝。LCSign 提供安裝清單。";
+"AppUpdate.AutomaticNotice" = "開啟 紙灰機 時檢查 GitHub Releases，每六小時最多一次。啟用自動下載後，點擊更新即可在背景下載並簽署，準備完成後再確認安裝。LCSign 提供安裝清單。";
 "AppUpdate.CertificatePassword" = "P12 憑證密碼";
 "AppUpdate.ImportCertificate" = "匯入 P12 憑證";
 "AppUpdate.ImportProfiles" = "匯入描述檔";
 "AppUpdate.RemoveCertificate" = "移除憑證";
-"AppUpdate.CertificateNotice" = "同時選擇一份 P12／PFX 憑證和描述檔，再輸入密碼，驗證成功後儲存。請使用安裝目前 Reza 的同一份憑證；能從目前應用程式擷取的匹配描述檔會自動儲存。檔案和密碼僅儲存在本機鑰匙圈。";
+"AppUpdate.CertificateNotice" = "同時選擇一份 P12／PFX 憑證和描述檔，再輸入密碼，驗證成功後儲存。請使用安裝目前 紙灰機 的同一份憑證；能從目前應用程式擷取的匹配描述檔會自動儲存。檔案和密碼僅儲存在本機鑰匙圈。";
 "AppUpdate.ServiceNotice" = "使用 LCSign 的 HTTPS 安裝清單服務，簽好的 IPA 透過手機本機連線交給 iOS。憑證、密碼和 IPA 不上傳；節點無法使用時自動切換。";
-"AppUpdate.CertificateImported" = "憑證已儲存在本機，並與目前安裝的應用程式匹配。重新啟動或更新 Reza 後仍可使用，直到你主動移除。";
+"AppUpdate.CertificateImported" = "憑證已儲存在本機，並與目前安裝的應用程式匹配。重新啟動或更新 紙灰機 後仍可使用，直到你主動移除。";
 "AppUpdate.ProfilesImported" = "已匯入 %1$@ 份描述檔。";
 "AppUpdate.Validating" = "正在檢查憑證和描述檔…";
 "AppUpdate.ProfileMissing" = "沒有可用的描述檔，請匯入安裝目前應用程式和擴充功能時使用的描述檔。";
@@ -601,10 +601,10 @@
 "AppUpdate.InvalidManifest" = "安裝服務傳回了無效的安裝清單。";
 "AppUpdate.NetworkError" = "連線失敗，請檢查網路和安裝服務後重試。";
 "AppUpdate.HashMismatch" = "下載套件校驗失敗，請重新下載。";
-"AppUpdate.NotConfigured" = "請先匯入安裝目前 Reza 時使用的同一份憑證。";
+"AppUpdate.NotConfigured" = "請先匯入安裝目前 紙灰機 時使用的同一份憑證。";
 "AppUpdate.KeychainError" = "無法將憑證資料儲存到本機鑰匙圈。";
 "AppUpdate.InvalidCertificate" = "P12 憑證、密碼或有效期限不正確。";
-"AppUpdate.CertificateMismatch" = "請使用簽名目前 Reza 安裝版本的同一份憑證。";
+"AppUpdate.CertificateMismatch" = "請使用簽名目前 紙灰機 安裝版本的同一份憑證。";
 "AppUpdate.InvalidProfile" = "主應用程式和每個擴充功能都需要匹配且未過期的描述檔。";
 "AppUpdate.InvalidArchive" = "無法解壓縮或打包此次更新。";
 "AppUpdate.IdentityMismatch" = "更新版本或擴充功能結構與目前安裝版本不匹配。";
@@ -686,7 +686,7 @@
 "Settings.ProCategory.notifications" = "通知與提醒";
 "Settings.ProCategory.tools" = "管理與工具";
 "Settings.Frequent" = "常用功能";
-"Settings.ProHub.Notice" = "訊息工具、隱私、翻譯、語音辨識、媒體與備份等功能集中在 Reza Pro。";
+"Settings.ProHub.Notice" = "訊息工具、隱私、翻譯、語音辨識、媒體與備份等功能集中在 紙灰機設定。";
 "Settings.Search.AllOptions" = "搜尋全部詳細設定";
 "Settings.MediaLoading.Title" = "下載與播放";
 "Settings.Transcription.Backend.openAICompatible" = "自訂 API（OpenAI 格式）";
@@ -702,17 +702,17 @@
 "AppUpdate.DownloadTrollStore" = "下載更新";
 "AppUpdate.AutomaticDownload" = "自動下載更新";
 "AppUpdate.TrollStoreNotice" = "從 GitHub Releases 下載並驗證 IPA，再透過 TrollStore 安裝，無需憑證。啟用自動下載後，點擊更新即可背景下載，準備完成後再確認安裝。請先在 TrollStore 設定中啟用 URL Scheme。";
-"AppUpdate.TrollStoreReceived" = "更新包已交給 TrollStore，請在其中完成安裝，再開啟 Reza 確認新版本。";
+"AppUpdate.TrollStoreReceived" = "更新包已交給 TrollStore，請在其中完成安裝，再開啟 紙灰機 確認新版本。";
 "AppUpdate.TrollStoreUnavailable" = "無法開啟 TrollStore 安裝器，請確認已安裝 TrollStore 並開啟 URL Scheme 選項。";
 "AppUpdate.TrollStoreNotStarted" = "TrollStore 尚未讀取更新包，請開啟其 URL Scheme 選項後重試。如果開啟的是放大鏡，表示連結未交給 TrollStore。";
 "AppUpdate.ImportConfirm" = "驗證並匯入";
 "AppUpdate.ImportSigningMaterials" = "匯入 P12 與描述檔";
 "AppUpdate.CertificateSelection" = "請同時選擇一份 P12／PFX 憑證及所需的 .mobileprovision 描述檔。憑證只能選擇一份。";
 "AppUpdate.OpenGitHub" = "開啟 GitHub Release";
-"AppUpdate.AutomaticExit" = "安裝時自動退出 Reza";
+"AppUpdate.AutomaticExit" = "安裝時自動退出 紙灰機";
 "AppUpdate.AutomaticExitNotice" = "系統完整接收更新包後自動退出，方便完成安裝。安裝請求被拒絕或傳輸未完成時不會退出。";
-"AppUpdate.InstallerReceived" = "更新包已交給系統安裝器，安裝完成後重新開啟 Reza 確認新版本。";
-"Settings.Pro.Title" = "Reza Pro";
+"AppUpdate.InstallerReceived" = "更新包已交給系統安裝器，安裝完成後重新開啟 紙灰機 確認新版本。";
+"Settings.Pro.Title" = "紙灰機設定";
 "Settings.Search.NoResults" = "沒有符合的設定";
 "Settings.Tabs.Customize" = "底欄佈局";
 "Settings.ChatList.HideSeparators" = "隱藏聊天分隔線";
@@ -806,9 +806,9 @@
 "FreshInstall.Erase" = "清除舊資料";
 "FreshInstall.Keep" = "保留資料";
 "FreshInstall.Ready" = "準備完成";
-"FreshInstall.ReadyText" = "資料處理完成，可以繼續使用 Reza。";
+"FreshInstall.ReadyText" = "資料處理完成，可以繼續使用 紙灰機。";
 "FreshInstall.Text" = "是否保留此裝置上的現有資料？";
-"FreshInstall.Title" = "初始化 Reza";
+"FreshInstall.Title" = "初始化 紙灰機";
 "LinkPreview.Disable" = "停用連結預覽";
 "LinkPreview.Disable.Notice" = "傳送訊息時不附加連結預覽。";
 "LocalPremium.Notice" = "在本機啟用會員介面與客戶端選項。貼圖、回應等需要 Telegram 伺服器驗證的權益仍需有效訂閱。";
@@ -830,12 +830,12 @@
 "Settings.Tabs.WideTabBar" = "寬底欄";
 "Settings.Tabs.WideTabBar.Notice" = "讓可見標籤佔滿底欄的可用寬度。";
 "Settings.Transcription.Backend" = "辨識服務";
-"Settings.Transcription.Backend.Notice" = "所選辨識服務無法使用時，Reza 會嘗試使用 %@。";
+"Settings.Transcription.Backend.Notice" = "所選辨識服務無法使用時，紙灰機 會嘗試使用 %@。";
 "Settings.Transcription.Backend.apple" = "Apple";
 "Settings.Transcription.Backend.default" = "Telegram";
 "Settings.Transcription.Header" = "語音轉文字";
 "Settings.Translation.Backend" = "翻譯服務";
-"Settings.Translation.Backend.Notice" = "所選服務無法使用時，Reza 會嘗試使用 %@。";
+"Settings.Translation.Backend.Notice" = "所選服務無法使用時，紙灰機 會嘗試使用 %@。";
 "Settings.Translation.Backend.default" = "Telegram";
 "Settings.Translation.Backend.google" = "Google";
 "Settings.Translation.Backend.gtranslate" = "Google";
@@ -863,15 +863,15 @@
 "Settings.AutomaticallyRevealSpoilers" = "自動顯示劇透內容";
 "Settings.AutomaticallyRevealSpoilers.Notice" = "直接顯示劇透文字、圖片和影片，無需點擊展開。預設關閉。";
 
-"EraseData.ContainerUnavailable" = "無法存取資料容器。清除工作已保留，請重新開啟 Reza 重試。";
+"EraseData.ContainerUnavailable" = "無法存取資料容器。清除工作已保留，請重新開啟 紙灰機 重試。";
 "EraseData.Close" = "關閉應用程式";
-"EraseData.Progress" = "正在清除資料… 請保持 Reza 開啟。";
+"EraseData.Progress" = "正在清除資料… 請保持 紙灰機 開啟。";
 "EraseData.Done" = "資料已全部清除";
-"EraseData.DoneNotice" = "關閉 Reza 後重新開啟，即可重新開始。";
+"EraseData.DoneNotice" = "關閉 紙灰機 後重新開啟，即可重新開始。";
 "EraseData.Errors" = "清除完成，但有部分錯誤";
 "EraseData.ErrorsNotice" = "未能刪除：%@";
 "AppUpdate.Update" = "更新";
-"AppUpdate.InstallPrompt" = "Reza %@ 已下載並通過驗證，現在安裝更新嗎？";
+"AppUpdate.InstallPrompt" = "紙灰機 %@ 已下載並通過驗證，現在安裝更新嗎？";
 "AppUpdate.UpdateFailed" = "更新失敗";
 
 "EditHistory.RevealPhoto" = "點擊顯示圖片";
@@ -977,8 +977,8 @@
 
 "AppUpdate.LiveActivity" = "在靈動島與鎖定畫面顯示更新進度";
 "AppUpdate.ActivityOpen" = "開啟更新頁面";
-"AppUpdate.ActivityStale" = "等待 Reza 恢復執行後更新進度";
-"AppUpdate.ActivityDownloaded" = "已下載，開啟 Reza 完成更新準備";
+"AppUpdate.ActivityStale" = "等待 紙灰機 恢復執行後更新進度";
+"AppUpdate.ActivityDownloaded" = "已下載，開啟 紙灰機 完成更新準備";
 
 "NetworkPolicy.DNSMode" = "DNS 解析方式";
 
@@ -1281,7 +1281,7 @@
 "LocalGifts.SuccessHint" = "已扣除對應的本機餘額，並將禮物加入本機自己的個人資料頁。";
 "LocalGifts.Remove" = "移除本機禮物";
 "LocalGifts.RemoveHint" = "移除這份本機禮物？本機星幣不會退回。";
-"LocalGifts.Disabled" = "請先在 Reza 設定中啟用本機禮物購買。";
+"LocalGifts.Disabled" = "請先在 紙灰機 設定中啟用本機禮物購買。";
 "LocalGifts.InvalidAmount" = "請輸入範圍內有效的非負金額。";
 "LocalGifts.Insufficient" = "本機星幣不足，請在顯擺一下專區修改數量。";
 "LocalGifts.Limit" = "本機禮物已達到儲存上限（最多 500 份），請移除部分禮物後再試。";
@@ -1332,7 +1332,7 @@
 "AuthorMessages.Search" = "搜尋此人的訊息";
 "AuthorMessages.NoResults" = "沒有符合的訊息";
 
-"RecurringMessages.Info" = "從所選日期開始，每天首次開啟 Reza 時靜默傳送一次，當天再次開啟不重複。任務儲存在本機，錯過的日期不補發；所選時刻不用於每日任務。可在排程訊息列表中編輯或刪除任務。";
+"RecurringMessages.Info" = "從所選日期開始，每天首次開啟 紙灰機 時靜默傳送一次，當天再次開啟不重複。任務儲存在本機，錯過的日期不補發；所選時刻不用於每日任務。可在排程訊息列表中編輯或刪除任務。";
 
 "RecurringMessages.DailyStartup" = "每日首次啟動";
 "RecurringMessages.Create" = "儲存每日啟動任務";
@@ -1484,9 +1484,9 @@
 "Profile.MutualContact.Value" = "雙向聯絡人";
 "Profile.MutualContact.Info" = "你與對方已互相加入為聯絡人。";
 
-"Profile.RezaPro.Title" = "Reza Pro";
-"Profile.RezaPro.SummaryCount" = "%@ 項已設定";
-"Profile.RezaPro.ExemptChat" = "完全豁免此對話（不過濾不記錄）";
+"Profile.紙灰機Pro.Title" = "紙灰機設定";
+"Profile.紙灰機Pro.SummaryCount" = "%@ 項已設定";
+"Profile.紙灰機Pro.ExemptChat" = "完全豁免此對話（不過濾不記錄）";
 
 "AdSamples.MarkNormalSelected" = "批次標為正常 (%@)";
 "AdSamples.MarkNormalSelectedTitle" = "將 %@ 條記錄標為正常";

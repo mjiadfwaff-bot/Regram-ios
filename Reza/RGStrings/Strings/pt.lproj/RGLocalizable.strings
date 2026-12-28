@@ -18,7 +18,7 @@
 /* Example: Hide "All Chats" */
 "Settings.Folders.AllChatsHidden" = "Ocultar \"%@\"";
 "Settings.Folders.RememberLast" = "Abrir última pasta";
-"Settings.Folders.RememberLast.Notice" = "O Reza abrirá a última pasta usada após reiniciar ou trocar de conta";
+"Settings.Folders.RememberLast.Notice" = "O MixLink abrirá a última pasta usada após reiniciar ou trocar de conta";
 
 "Settings.Folders.CompactNames" = "Espaçamento Menor";
 "Settings.Folders.AllChatsTitle" = "Título \"Todos os bate-papos\"";
@@ -44,7 +44,7 @@
 /* Do not translate */
 "Settings.Translation.Backend.gtranslate" = "GTranslate";
 "Settings.Translation.Backend.system" = "Sistema";
-"Settings.Translation.Backend.Notice" = "O Reza usará %@ caso o serviço de tradução selecionado não esteja disponível.";
+"Settings.Translation.Backend.Notice" = "O MixLink usará %@ caso o serviço de tradução selecionado não esteja disponível.";
 
 "Settings.Transcription.Header" = "VOZ PARA TEXTO";
 "Settings.Transcription.Backend" = "Serviço";
@@ -52,7 +52,7 @@
 "Settings.Transcription.Backend.default" = "Telegram";
 /* Do not translate */
 "Settings.Transcription.Backend.apple" = "Apple";
-"Settings.Transcription.Backend.Notice" = "O Reza usará %@ caso o serviço de transcrição selecionado não esteja disponível.";
+"Settings.Transcription.Backend.Notice" = "O MixLink usará %@ caso o serviço de transcrição selecionado não esteja disponível.";
 
 "Stories.Warning.Author" = "Autor";
 "Stories.Warning.ViewStory" = "Ver Story?";
@@ -101,7 +101,7 @@
 "Common.RestartRequired" = "Reinício necessário";
 "Common.RestartNow" = "Reiniciar agora";
 "Common.OpenTelegram" = "Abrir Telegram";
-"Common.UseTelegramForPremium" = "Observe que para obter o Telegram Premium, você precisa usar o aplicativo oficial do Telegram. Depois de obter o Telegram Premium, todos os seus recursos ficarão disponíveis no Reza.";
+"Common.UseTelegramForPremium" = "Observe que para obter o Telegram Premium, você precisa usar o aplicativo oficial do Telegram. Depois de obter o Telegram Premium, todos os seus recursos ficarão disponíveis no MixLink.";
 "Common.UpdateOS" = "Atualização do iOS necessária";
 "Common.KnowWhatYouDo" = "Por favor, mude estas configurações apenas se souber o que elas fazem.";
 
@@ -117,7 +117,7 @@
 "ContextMenu.SelectFromUser" = "Selecionar do Autor";
 
 "Settings.ContextMenu" = "MENU DE CONTEXTO";
-"Settings.ContextMenu.Notice" = "Entradas desativadas estarão disponíveis no sub-menu 'Reza'.";
+"Settings.ContextMenu.Notice" = "Entradas desativadas estarão disponíveis no sub-menu 'MixLink'.";
 
 
 "Settings.ChatSwipeOptions" = "Opções de deslizar Lista de Chat";
@@ -161,7 +161,7 @@
 "Settings.secondsInMessages" = "Segundos em Mensagens";
 
 "Settings.CallConfirmation" = "Confirmação de chamada";
-"Settings.CallConfirmation.Notice" = "O Reza pedirá sua confirmação antes de fazer uma chamada.";
+"Settings.CallConfirmation.Notice" = "O MixLink pedirá sua confirmação antes de fazer uma chamada.";
 
 /* Confirmation before making a Call */
 "CallConfirmation.Audio.Title" = "Fazer uma Chamada?";
@@ -192,7 +192,7 @@
 
 "PayWall.MessageFilter.Title" = "Filtro de Mensagens";
 "PayWall.MessageFilter.Notice" = "Oculte SPAM, promoções e mensagens irritantes.";
-"PayWall.MessageFilter.Description" = "Crie uma lista de palavras-chave que você não quer ver e o Reza ocultará as mensagens que as contêm.";
+"PayWall.MessageFilter.Description" = "Crie uma lista de palavras-chave que você não quer ver e o MixLink ocultará as mensagens que as contêm.";
 
 "PayWall.Notifications.Title" = "Desativar @menções e respostas";
 "PayWall.Notifications.Notice" = "Oculte ou silencie notificações não importantes.";
@@ -203,14 +203,14 @@
 "PayWall.InputToolbar.Description" = "Aplique e limpe a formatação ou insira novas linhas como um profissional.";
 
 "PayWall.AppIcons.Title" = "Ícones de Aplicativos Exclusivos";
-"PayWall.AppIcons.Notice" = "Personalize a aparência do Reza na sua tela inicial.";
+"PayWall.AppIcons.Notice" = "Personalize a aparência do MixLink na sua tela inicial.";
 
-"PayWall.About.Title" = "Sobre o Reza Pro";
-"PayWall.About.Notice" = "A versão gratuita do Reza oferece dezenas de recursos e melhorias em relação ao aplicativo Telegram. Inovar e manter o Reza em sincronia com as atualizações mensais do Telegram é um grande esforço que requer muito tempo e hardware caro.\n\nO Reza é um aplicativo de código aberto que respeita sua privacidade e não incomoda você com anúncios. Ao se inscrever no Reza Pro, você obtém acesso a recursos exclusivos e apoia um desenvolvedor independente.";
+"PayWall.About.Title" = "Sobre o MixLink Settings";
+"PayWall.About.Notice" = "A versão gratuita do MixLink oferece dezenas de recursos e melhorias em relação ao aplicativo Telegram. Inovar e manter o MixLink em sincronia com as atualizações mensais do Telegram é um grande esforço que requer muito tempo e hardware caro.\n\nO MixLink é um aplicativo de código aberto que respeita sua privacidade e não incomoda você com anúncios. Ao se inscrever no MixLink Settings, você obtém acesso a recursos exclusivos e apoia um desenvolvedor independente.";
 /* DO NOT TRANSLATE */
-"PayWall.About.Signature" = "@Kylmakalle";
+"PayWall.About.Signature" = "MixLink";
 /* DO NOT TRANSLATE */
-"PayWall.About.SignatureURL" = "https://t.me/Kylmakalle";
+"PayWall.About.SignatureURL" = "https://mixlink.cc";
 
 "PayWall.ProSupport.Title" = "Problemas com pagamento?";
 "PayWall.ProSupport.Contact" = "Não se preocupe!";
@@ -218,8 +218,8 @@
 "PayWall.RestorePurchases" = "Restaurar Compras";
 "PayWall.Terms" = "Termos de Serviço";
 "PayWall.Privacy" = "Política de Privacidade";
-"PayWall.Notice.Markdown" = "Ao se inscrever no Reza Pro, você concorda com os [Termos de Serviço do Reza](%1$@) e com a [Política de Privacidade](%2$@).";
-"PayWall.Notice.Raw" = "Ao se inscrever no Reza Pro, você concorda com os Termos de Serviço e Política de Privacidade do Reza.";
+"PayWall.Notice.Markdown" = "Ao se inscrever no MixLink Settings, você concorda com os [Termos de Serviço do MixLink](%1$@) e com a [Política de Privacidade](%2$@).";
+"PayWall.Notice.Raw" = "Ao se inscrever no MixLink Settings, você concorda com os Termos de Serviço e Política de Privacidade do MixLink.";
 
 "PayWall.Button.OpenPro" = "Usar recursos Pro";
 "PayWall.Button.Purchasing" = "Adquirindo...";

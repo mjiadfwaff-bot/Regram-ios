@@ -322,6 +322,13 @@ filegroup(
     ]),
 )
 
+filegroup(
+    name = "PrivacyInfo",
+    srcs = [
+        "Telegram-iOS/PrivacyInfo.xcprivacy",
+    ],
+)
+
 objc_library(
     name = "Main",
     module_name = "Main",
@@ -409,9 +416,7 @@ plist_fragment(
             <string>{telegram_bundle_id}.custom</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>reza</string>
-                <string>regram</string>
-                <string>rg</string>
+                <string>mixlink</string>
             </array>
         </dict>
     </array>
@@ -642,7 +647,7 @@ plist_fragment(
     template =
     """
     <key>CFBundleDisplayName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     """
 )
 
@@ -1110,7 +1115,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}.Share</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
     <key>NSExtension</key>
@@ -1217,7 +1222,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}.NotificationContent</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
     <key>NSExtension</key>
@@ -1307,7 +1312,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}.Widget</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
     <key>NSExtension</key>
@@ -1343,7 +1348,6 @@ swift_library(
         ":WidgetAssets",
     ],
     deps = [
-        "//Reza/RGUpdateActivity", # MARK: Regram
         "//Reza/RGAppGroupIdentifier:RGAppGroupIdentifier",
         "//submodules/BuildConfig:BuildConfig",
         "//submodules/WidgetItems:WidgetItems_iOS14",
@@ -1441,7 +1445,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}.SiriIntents</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
     <key>NSExtension</key>
@@ -1591,9 +1595,9 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}.RGActionRequestHandler</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundleDisplayName</key>
-    <string>Open in Reza</string>
+    <string>Open in MixLink</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
 	<key>NSExtension</key>
@@ -1711,7 +1715,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}.BroadcastUpload</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
     <key>NSExtension</key>
@@ -1787,7 +1791,7 @@ plist_fragment(
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}.NotificationService</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
     <key>NSExtension</key>
@@ -1859,11 +1863,11 @@ plist_fragment(
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundleIdentifier</key>
     <string>{telegram_bundle_id}</string>
     <key>CFBundleName</key>
-    <string>Reza</string>
+    <string>MixLink</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleSignature</key>
@@ -1872,8 +1876,6 @@ plist_fragment(
     <false/>
     <key>LSApplicationQueriesSchemes</key>
     <array>
-        <!-- MARK: Regram — required for TrollStore installation handoff. -->
-        <string>apple-magnifier</string>
         <string>instagram</string>
         <string>comgooglemaps-x-callback</string>
         <string>foursquare</string>
@@ -1923,17 +1925,17 @@ plist_fragment(
     <key>NSCameraUsageDescription</key>
     <string>We need this so that you can take and share photos and videos.</string>
     <key>NSContactsUsageDescription</key>
-    <string>Reza stores your contacts heavily encrypted in the Telegram cloud to let you connect with your friends across all your devices.</string>
+    <string>MixLink stores your contacts heavily encrypted in the cloud to let you connect with your friends across all your devices.</string>
     <key>NSFaceIDUsageDescription</key>
     <string>You can use Face ID to unlock the app.</string>
     <key>NSLocationAlwaysUsageDescription</key>
-    <string>When you send your location to your friends, Reza needs access to show them a map. You also need this to send locations from an Apple Watch.</string>
+    <string>When you send your location to your friends, MixLink needs access to show them a map. You also need this to send locations from an Apple Watch.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>When you send your location to your friends, Reza needs access to show them a map.</string>
+    <string>When you send your location to your friends, MixLink needs access to show them a map.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>We need this so that you can record and share voice messages and videos with sound.</string>
     <key>NSMotionUsageDescription</key>
-    <string>When you send your location to your friends, Reza needs access to show them a map.</string>
+    <string>When you send your location to your friends, MixLink needs access to show them a map.</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>We need this so that you can share photos and videos from your photo library.</string>
     <key>NSPhotoLibraryUsageDescription</key>
@@ -2115,6 +2117,7 @@ ios_application(
     app_icons = ["//Reza/RGBranding:AppIcons"],
     resources = [
         ":LaunchScreen",
+        ":PrivacyInfo",
         # MARK: Regram — the STT test uses getAppBundle(), which resolves the main app.
         "//Reza/RGTranscription:TestAudio",
     ] + ([":WidgetRuntimeExtension_ExtensionPoint"] if telegram_has_widget_runtime_extension else []),
@@ -2161,7 +2164,7 @@ xcodeproj(
     name = "Telegram_xcodeproj",
     bazel_path = telegram_bazel_path,
     bazel_env = {"LANG": "en_US.UTF-8","PATH": "/opt/homebrew/bin:/usr/local/bin:/bin:/usr/bin"}, # MARK: Regram, otherwise Bazel through xcode does not see ccache
-    project_name = "Reza",
+    project_name = "MixLink",
     tags = ["manual"],
     top_level_targets = [
         top_level_target(":Reza", target_environments = ["device", "simulator"]),

@@ -1,0 +1,14 @@
+/* Localized versions of Info.plist keys */
+
+"CFBundleDisplayName" = "紙灰機";
+"CFBundleName" = "紙灰機";
+"NSContactsUsageDescription" = "紙灰機將加密同步您的聯絡人，以便您在不同裝置間快速聯絡好友。";
+"NSLocationWhenInUseUsageDescription" = "當您向好友傳送位置時，紙灰機需要存取位置權限以在地圖上顯示。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "當您在聊天中分享即時位置時，紙灰機需要背景位置權限以持續更新您的位置。";
+"NSLocationAlwaysUsageDescription" = "當您在聊天中分享即時位置時，紙灰機需要背景位置權限以持續更新您的位置。";
+"NSCameraUsageDescription" = "用於拍攝和傳送相片與影片，以及進行視訊通話。";
+"NSPhotoLibraryUsageDescription" = "用於從相簿選擇相片和影片並傳送，以及儲存媒體內容。";
+"NSPhotoLibraryAddUsageDescription" = "用於將聊天中的相片和影片儲存到您的相簿。";
+"NSMicrophoneUsageDescription" = "用於錄製和傳送語音訊息、影片以及進行語音與視訊通話。";
+"NSSiriUsageDescription" = "用於透過 Siri 傳送訊息。";
+"NSFaceIDUsageDescription" = "用於透過 Face ID 解鎖應用程式。";
