@@ -39,10 +39,18 @@ KEYCHAIN_PASS="$(openssl rand -hex 24)"
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mixlink-tf-release.XXXXXX")"
 ASC_KEY_DIR="$HOME/.appstoreconnect/private_keys"
 ASC_KEY_PATH="$ASC_KEY_DIR/AuthKey_${ASC_API_KEY_ID}.p8"
+USER_BAZELRC="$HOME/.bazelrc"
+USER_BAZELRC_BACKUP="$WORK_DIR/orig.bazelrc"
+HAD_USER_BAZELRC=0
 ORIG_KEYCHAINS=()
 
 cleanup() {
   set +e
+  if (( HAD_USER_BAZELRC == 1 )) && [[ -f "$USER_BAZELRC_BACKUP" ]]; then
+    mv "$USER_BAZELRC_BACKUP" "$USER_BAZELRC"
+  else
+    rm -f "$USER_BAZELRC"
+  fi
   if (( ${#ORIG_KEYCHAINS[@]} > 0 )); then
     security list-keychains -d user -s "${ORIG_KEYCHAINS[@]}" >/dev/null 2>&1 || true
   fi
@@ -91,6 +99,11 @@ security set-keychain-settings -lut 7200 "$KEYCHAIN_NAME"
 security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_NAME"
 security import "$P12_PATH" -k "$KEYCHAIN_NAME" -P "$RELEASE_DIST_P12_PASSWORD" \
   -T /usr/bin/codesign -T /usr/bin/security -T /usr/bin/productbuild
+if ! security find-certificate -c "Apple Worldwide Developer Relations Certification Authority" /Library/Keychains/System.keychain >/dev/null 2>&1; then
+  WWDR_PATH="$WORK_DIR/AppleWWDRCAG3.cer"
+  curl -fsSL "https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer" -o "$WWDR_PATH"
+  security import "$WWDR_PATH" -k "$KEYCHAIN_NAME" -T /usr/bin/codesign -T /usr/bin/security >/dev/null 2>&1 || true
+fi
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_NAME" >/dev/null
 security list-keychains -d user -s "$KEYCHAIN_NAME" "${ORIG_KEYCHAINS[@]}"
 
@@ -140,6 +153,27 @@ echo "Using TestFlight buildNumber=${BUILD_NUMBER}"
 CACHE_HOST="${BAZEL_REMOTE_CACHE:-grpc://127.0.0.1:9092}"
 ARTIFACT_DIR="$ROOT_DIR/build/artifacts/tf-${BUILD_NUMBER}"
 mkdir -p "$ARTIFACT_DIR"
+
+# Tune Bazel for fast remote-cache lookups (32 concurrent RPCs, top-level-only downloads)
+# while bounding local CPU work to available cores, without patching Make.py.
+NCPU="$(sysctl -n hw.ncpu)"
+SWIFT_JOBS=$(( NCPU > 2 ? NCPU - 1 : 2 ))
+if [[ -f "$USER_BAZELRC" ]]; then
+  cp "$USER_BAZELRC" "$USER_BAZELRC_BACKUP"
+  HAD_USER_BAZELRC=1
+fi
+cat >> "$USER_BAZELRC" <<BAZELRC
+build --curses=no
+build --color=no
+build --show_progress_rate_limit=15
+build --remote_timeout=120s
+build --remote_download_toplevel
+build --experimental_remote_downloader_local_fallback
+build --jobs=32
+build --local_resources=cpu=${NCPU}
+build --@build_bazel_rules_swift//swift:copt=-num-threads
+build --@build_bazel_rules_swift//swift:copt=${SWIFT_JOBS}
+BAZELRC
 
 python3 build-system/Make/Make.py --overrideXcodeVersion \
   --cacheHost="$CACHE_HOST" \
@@ -192,7 +226,7 @@ ent_raw = subprocess.check_output(['codesign', '-d', '--entitlements', ':-', str
 ent = plistlib.loads(ent_raw)
 assert ent.get('application-identifier') == f'{expected_team}.{expected_bundle}', f'Bad application-identifier: {ent}'
 assert ent.get('aps-environment') == 'production', f'Expected aps-environment=production, got: {ent.get("aps-environment")}'
-assert ent.get('get-task-allow') is False, 'Release IPA must have get-task-allow=false!'
+assert not ent.get('get-task-allow', False), f'Release IPA must not have get-task-allow=true: {ent}'
 print('PASSED strict TestFlight IPA verification gate (7 bundles, Team ID, entitlements, PrivacyInfo, zero forbidden schemes).')
 PY
 

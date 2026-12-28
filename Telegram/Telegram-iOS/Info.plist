@@ -16,7 +16,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Reza</string>
+	<string>MixLink</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<!-- MARK: Regram — app icon metadata is generated from the two appearance-aware catalogs. -->
@@ -25,7 +25,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Reza</string>
+	<string>MixLink</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -53,9 +53,6 @@
 			<array>
 				<string>tg</string>
 				<string>$(APP_SPECIFIC_URL_SCHEME)</string>
-				<string>reza</string>
-				<string>regram</string>
-				<string>rg</string>
 			</array>
 		</dict>
 		<dict>
@@ -75,8 +72,6 @@
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<!-- MARK: Regram — TrollStore's documented install URL. -->
-		<string>apple-magnifier</string>
 		<string>instagram</string>
 		<string>comgooglemaps-x-callback</string>
 		<string>foursquare</string>
