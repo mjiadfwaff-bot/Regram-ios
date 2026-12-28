@@ -45,6 +45,62 @@ if ! python3 -c "import socket, sys; socket.getaddrinfo(sys.argv[1], 443)" "$end
   exit 1
 fi
 
+# Fail fast if R2 credentials lack Object Read & Write permission on R2_BUCKET.
+if [[ "${R2_SKIP_PREFLIGHT:-0}" != "1" ]]; then
+  python3 - "$endpoint" "$R2_BUCKET" "$R2_PREFIX" <<'PY'
+import datetime, hashlib, hmac, os, sys, urllib.error, urllib.request
+
+endpoint, bucket, prefix = sys.argv[1], sys.argv[2], sys.argv[3].strip("/")
+access_key = os.environ["R2_ACCESS_KEY_ID"]
+secret_key = os.environ["R2_SECRET_ACCESS_KEY"]
+region = "auto"
+service = "s3"
+key = f"{prefix}/.r2-healthcheck" if prefix else ".r2-healthcheck"
+
+def sign(key_bytes: bytes, msg: str) -> bytes:
+    return hmac.new(key_bytes, msg.encode("utf-8"), hashlib.sha256).digest()
+
+def s3_request(method: str, body: bytes = b"") -> int:
+    now = datetime.datetime.now(datetime.timezone.utc)
+    amz_date = now.strftime("%Y%m%dT%H%M%SZ")
+    date_stamp = now.strftime("%Y%m%d")
+    payload_hash = hashlib.sha256(body).hexdigest()
+    canonical_uri = f"/{bucket}/{key}"
+    canonical_headers = (
+        f"host:{endpoint}\n"
+        f"x-amz-content-sha256:{payload_hash}\n"
+        f"x-amz-date:{amz_date}\n"
+    )
+    signed_headers = "host;x-amz-content-sha256;x-amz-date"
+    canonical_request = f"{method}\n{canonical_uri}\n\n{canonical_headers}\n{signed_headers}\n{payload_hash}"
+    credential_scope = f"{date_stamp}/{region}/{service}/aws4_request"
+    string_to_sign = (
+        f"AWS4-HMAC-SHA256\n{amz_date}\n{credential_scope}\n"
+        + hashlib.sha256(canonical_request.encode("utf-8")).hexdigest()
+    )
+    k_date = sign(("AWS4" + secret_key).encode("utf-8"), date_stamp)
+    k_region = sign(k_date, region)
+    k_service = sign(k_region, service)
+    k_signing = sign(k_service, "aws4_request")
+    signature = hmac.new(k_signing, string_to_sign.encode("utf-8"), hashlib.sha256).hexdigest()
+    auth = f"AWS4-HMAC-SHA256 Credential={access_key}/{credential_scope}, SignedHeaders={signed_headers}, Signature={signature}"
+    req = urllib.request.Request(f"https://{endpoint}{canonical_uri}", data=(body if method == "PUT" else None), method=method)
+    req.add_header("x-amz-content-sha256", payload_hash)
+    req.add_header("x-amz-date", amz_date)
+    req.add_header("Authorization", auth)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.status
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", errors="replace")[:300]
+        raise SystemExit(f"ERROR: R2 S3v4 {method} /{bucket}/{key} failed with HTTP {e.code}: {detail}")
+
+put_code = s3_request("PUT", b"ok\n")
+del_code = s3_request("DELETE")
+print(f"R2 S3v4 write/delete preflight OK (PUT={put_code}, DELETE={del_code}, bucket={bucket}, prefix={prefix})")
+PY
+fi
+
 os_name="$(uname -s | tr '[:upper:]' '[:lower:]')"
 arch_name="$(uname -m)"
 case "$arch_name" in
