@@ -16,12 +16,17 @@ Telegram/SiriIntents/IntentHandler.swift
 Telegram/SiriIntents/IntentMessages.swift
 Telegram/SiriIntents/SiriSendMessageTarget.swift
 submodules/AccountContext/Sources/FetchMediaUtils.swift
+submodules/AccountContext/Sources/RGAdFiltering.swift
 submodules/AccountContext/Sources/UniversalVideoNode.swift
 submodules/AvatarNode/Sources/AvatarNode.swift
 submodules/AvatarNode/Sources/PeerAvatar.swift
 submodules/ChatListUI/Sources/ChatListController.swift
 submodules/ChatListUI/Sources/ChatListSearchListPaneNode.swift
+submodules/ChatListUI/Sources/Node/ChatListNode.swift
 submodules/ChatListUI/Sources/Node/ChatListNodeLocation.swift
+submodules/ChatListUI/Sources/Node/RGChatListAdPreview.swift
+submodules/ChatListUI/Sources/Node/RGChatListPreviewFilter.swift
+submodules/ChatListUI/Sources/Node/RGChatListPreviewUpdates.swift
 submodules/ChatPresentationInterfaceState/Sources/ChatPresentationInterfaceState.swift
 submodules/DirectMediaImageCache/Sources/DirectMediaImageCache.swift
 submodules/FeaturedStickersScreen/Sources/FeaturedStickersScreen.swift
@@ -73,6 +78,7 @@ submodules/TelegramUI/Components/StickerPickerScreen/Sources/StickerPickerScreen
 submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryChatContent.swift
 submodules/TelegramUI/Components/TelegramAccountAuxiliaryMethods/Sources/TelegramAccountAuxiliaryMethods.swift
 submodules/TelegramUI/Sources/AppDelegate.swift
+submodules/TelegramUI/Sources/ApplicationContext.swift
 submodules/TelegramUI/Sources/ChatController.swift
 submodules/TelegramUI/Sources/ChatControllerContentData.swift
 submodules/TelegramUI/Sources/ChatControllerNode.swift
@@ -84,6 +90,7 @@ submodules/TelegramUI/Sources/CreateGroupController.swift
 submodules/TelegramUI/Sources/DocumentPreviewController.swift
 submodules/TelegramUI/Sources/FetchCachedRepresentations.swift
 submodules/TelegramUI/Sources/InChatPrefetchManager.swift
+submodules/TelegramUI/Sources/RGForceForward.swift
 submodules/TelegramUI/Sources/StoreDownloadedMedia.swift
 submodules/TelegramUI/Sources/TransformOutgoingMessageMedia.swift
 submodules/TelegramUniversalVideoContent/Sources/HLSVideoContent.swift
