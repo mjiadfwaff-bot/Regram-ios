@@ -175,11 +175,13 @@ jobs:
             xcode_selector="$xcode_selector.$xcode_build"
 
             ncpu="$(sysctl -n hw.ncpu)"
-            jobs=$(( ncpu > 2 ? ncpu - 1 : 2 ))
+            swift_jobs=$(( ncpu > 2 ? ncpu - 1 : 2 ))
 
+            # Keep local compilation bounded to $ncpu while allowing 32 concurrent remote-cache lookups.
             "$BAZEL_PATH" --nohome_rc build //Telegram:Reza \
               --curses=no --color=no --show_progress_rate_limit=15 \
               --remote_timeout=120s \
+              --remote_download_toplevel \
               --xcode_version="$xcode_selector" \
               --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
               --define=buildNumber=10000 \
@@ -195,8 +197,8 @@ jobs:
               --remote_cache_async \
               --experimental_remote_downloader=grpc://127.0.0.1:9092 \
               --experimental_remote_downloader_local_fallback \
-              --jobs="$jobs" \
-              --@build_bazel_rules_swift//swift:copt=-j --@build_bazel_rules_swift//swift:copt="$jobs"
+              --jobs=32 --local_resources=cpu="$ncpu" \
+              --@build_bazel_rules_swift//swift:copt=-j --@build_bazel_rules_swift//swift:copt="$swift_jobs"
 
       - run:
           name: Build iOS Device Release (arm64) and populate R2 cache
@@ -217,11 +219,12 @@ jobs:
             xcode_selector="$xcode_selector.$xcode_build"
 
             ncpu="$(sysctl -n hw.ncpu)"
-            jobs=$(( ncpu > 2 ? ncpu - 1 : 2 ))
+            swift_jobs=$(( ncpu > 2 ? ncpu - 1 : 2 ))
 
             "$BAZEL_PATH" --nohome_rc build //Telegram:Reza \
               --curses=no --color=no --show_progress_rate_limit=15 \
               --remote_timeout=120s \
+              --remote_download_toplevel \
               --ios_signing_cert_name=- --xcode_version="$xcode_selector" \
               --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
               --define="buildNumber=$build_number" \
@@ -234,8 +237,8 @@ jobs:
               --remote_cache_async \
               --experimental_remote_downloader=grpc://127.0.0.1:9092 \
               --experimental_remote_downloader_local_fallback \
-              --jobs="$jobs" \
-              --@build_bazel_rules_swift//swift:copt=-num-threads --@build_bazel_rules_swift//swift:copt="$jobs" \
+              --jobs=32 --local_resources=cpu="$ncpu" \
+              --@build_bazel_rules_swift//swift:copt=-num-threads --@build_bazel_rules_swift//swift:copt="$swift_jobs" \
               --//Telegram:disableExtensions=false --//Reza/RGAppGroupIdentifier:sandboxOnly=false \
               --//Reza/RGSimpleSettings:mediaLoadingExperimentDefault=true
 

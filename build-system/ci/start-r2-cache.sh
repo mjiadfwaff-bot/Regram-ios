@@ -86,6 +86,7 @@ args=(
   "--s3.signature_type=v4"
   "--s3.region=auto"
   "--s3.disable_ssl=false"
+  "--s3.max_idle_conns=64"
   "--s3.update_timestamps=$R2_UPDATE_TIMESTAMPS"
 )
 
