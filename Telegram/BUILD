@@ -43,6 +43,7 @@ load(
     "top_level_target",
     "xcodeproj",
     "xcode_provisioning_profile",
+    "xcschemes",
 )
 
 load("@build_bazel_rules_apple//apple:apple.bzl", "local_provisioning_profile")
@@ -2170,6 +2171,15 @@ xcodeproj(
     top_level_targets = [
         top_level_target(":Reza", target_environments = ["device", "simulator"]),
         ":iOSAppUITestSuite",
+    ],
+    # MARK: Regram — expose "MixLink" as the Xcode scheme while keeping the Bazel target //Telegram:Reza intact for CI & R2 cache.
+    xcschemes = [
+        xcschemes.scheme(
+            name = "MixLink",
+            run = xcschemes.run(
+                launch_target = ":Reza",
+            ),
+        ),
     ],
     xcode_configurations = {
         "Debug": {
