@@ -38,6 +38,15 @@ python3 build-system/ci/prepare.py --config build-input/ci/configuration.json \
 git -C build-system/bazel-rules/rules_apple apply --check ../../patches/rules_apple-local.patch
 git -C build-system/bazel-rules/rules_apple apply ../../patches/rules_apple-local.patch
 
+cache_args=(--disk_cache="$PWD/build-input/ci-cache")
+if [[ -n "${BAZEL_REMOTE_CACHE:-}" ]]; then
+  cache_args=(
+    --remote_cache="$BAZEL_REMOTE_CACHE"
+    --experimental_remote_downloader="$BAZEL_REMOTE_CACHE"
+    --experimental_remote_downloader_local_fallback
+  )
+fi
+
 # Limit parallel compilation for the standard 7 GB arm64 runner; keep cached build configuration
 # and all six extensions. No simulator or personal signing identity is needed.
 "$bazel_path" --nohome_rc --host_jvm_args=-Xmx1536m build //Telegram:Reza \
@@ -50,7 +59,7 @@ git -C build-system/bazel-rules/rules_apple apply ../../patches/rules_apple-loca
   --features=dead_strip --objc_enable_binary_stripping --remote_cache_async \
   --jobs=2 --local_resources=memory=4096 --local_resources=cpu=2 \
   --@build_bazel_rules_swift//swift:copt=-num-threads --@build_bazel_rules_swift//swift:copt=2 \
-  --disk_cache="$PWD/build-input/ci-cache" \
+  "${cache_args[@]}" \
   --//Telegram:disableExtensions=false --//Reza/RGAppGroupIdentifier:sandboxOnly=false \
   --//Reza/RGSimpleSettings:mediaLoadingExperimentDefault=true
 

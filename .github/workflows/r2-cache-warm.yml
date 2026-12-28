@@ -1,0 +1,234 @@
+name: Warm Bazel R2 Cache
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Cache warm target configuration'
+        required: true
+        default: 'sim_debug'
+        type: choice
+        options:
+          - sim_debug
+          - release_arm64
+          - both
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reza-r2-cache-${{ github.ref }}-${{ github.event.inputs.mode || 'sim_debug' }}
+  cancel-in-progress: true
+
+jobs:
+  warm-cache:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    env:
+      WARM_MODE: ${{ github.event.inputs.mode || 'sim_debug' }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_PREFIX: reza-bazel-v1
+      R2_CACHE_MAX_SIZE_GB: '12'
+      R2_DAEMON: '1'
+    steps:
+      - name: Checkout source and pinned submodules
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Validate R2 cache secrets
+        run: |
+          set -euo pipefail
+          for name in R2_ENDPOINT R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "Missing required GitHub secret: $name" >&2
+              exit 1
+            fi
+          done
+
+      - name: Report runner toolchain versions
+        run: |
+          set -euo pipefail
+          xcode_info="$(xcodebuild -version)"
+          swift_info="$(xcrun swiftc --version | head -n 1)"
+          {
+            echo "### Runner Toolchain"
+            echo '```'
+            echo "$xcode_info"
+            echo "$swift_info"
+            echo "Warm mode: $WARM_MODE"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "$xcode_info"
+          echo "$swift_info"
+
+      - name: Reclaim unused simulator disk space
+        run: |
+          set -euo pipefail
+          xcrun simctl delete all || true
+          sudo rm -rf /Library/Developer/CoreSimulator/Caches || true
+          if [[ "$WARM_MODE" == "release_arm64" ]]; then
+            xcrun simctl runtime delete all || true
+          fi
+          df -h .
+
+      - name: Install the Xcode Metal toolchain
+        run: |
+          set -euo pipefail
+          xcodebuild -downloadComponent MetalToolchain
+          xcrun --find metal
+
+      - name: Start bazel-remote backed by Cloudflare R2
+        run: bash build-system/ci/start-r2-cache.sh
+
+      - name: Prepare Bazel, rules_apple patch and synthetic dev config
+        run: |
+          set -euo pipefail
+          mkdir -p build-input/ci
+          read -r bazel_version bazel_sha < <(python3 - <<'PY'
+          import json
+          version, checksum = json.load(open('versions.json'))['bazel'].split(':')
+          print(version, checksum)
+          PY
+          )
+          bazel_path="$PWD/build-input/bazel-$bazel_version-darwin-arm64"
+          if [[ ! -f "$bazel_path" ]]; then
+            curl --fail --location --retry 3 \
+              "https://github.com/bazelbuild/bazel/releases/download/$bazel_version/bazel-$bazel_version-darwin-arm64" \
+              -o "$bazel_path"
+          fi
+          printf '%s  %s\n' "$bazel_sha" "$bazel_path" | shasum -a 256 --check --status
+          chmod +x "$bazel_path"
+          echo "BAZEL_PATH=$bazel_path" >> "$GITHUB_ENV"
+
+          # Apply rules_apple compatibility patch if not already applied.
+          if git -C build-system/bazel-rules/rules_apple apply --check ../../patches/rules_apple-local.patch 2>/dev/null; then
+            git -C build-system/bazel-rules/rules_apple apply ../../patches/rules_apple-local.patch
+          fi
+
+          # Synthetic configuration matching local simulator defaults (no real secrets or certs).
+          cat > build-input/ci/warm-config.json <<'JSON'
+          {
+            "rg_config": "",
+            "telegram_api_hash": "7245de8e747a0d6fbe11f7cc14fcc0bb",
+            "telegram_api_id": "8",
+            "telegram_app_center_id": "0",
+            "telegram_app_specific_url_scheme": "tg",
+            "telegram_appstore_id": "0",
+            "telegram_aps_environment": "development",
+            "telegram_bundle_id": "ph.telegra.Telegraph",
+            "telegram_enable_icloud": false,
+            "telegram_enable_siri": false,
+            "telegram_enable_watch": true,
+            "telegram_is_appstore_build": "false",
+            "telegram_is_internal_build": "true",
+            "telegram_premium_iap_product_id": "",
+            "telegram_team_id": "C67CF9S4VU",
+            "telegram_use_xcode_managed_codesigning": false
+          }
+          JSON
+          python3 build-system/ci/prepare.py \
+            --config build-input/ci/warm-config.json \
+            --output build-input/configuration-repository \
+            --bazel "$bazel_path"
+
+      - name: Warm iOS Simulator Debug cache (sim_arm64)
+        if: env.WARM_MODE == 'sim_debug' || env.WARM_MODE == 'both'
+        run: |
+          set -euo pipefail
+          export DEVELOPER_DIR="${DEVELOPER_DIR:-$(xcode-select -p)}"
+          xcode_details="$(xcodebuild -version)"
+          xcode_number="$(printf '%s\n' "$xcode_details" | sed -n 's/^Xcode //p')"
+          xcode_build="$(printf '%s\n' "$xcode_details" | sed -n 's/^Build version //p')"
+          xcode_selector="$xcode_number"
+          [[ "$xcode_number" == *.*.* ]] || xcode_selector="$xcode_number.0"
+          xcode_selector="$xcode_selector.$xcode_build"
+
+          # Align flags with local Xcode rules_xcodeproj Debug Simulator builds so local Mac debugging hits R2 cache directly.
+          "$BAZEL_PATH" --nohome_rc --host_jvm_args=-Xmx1536m build //Telegram:Reza \
+            --xcode_version="$xcode_selector" \
+            --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
+            --define=buildNumber=10000 \
+            -c dbg --ios_multi_cpus=sim_arm64 \
+            --//Telegram:disableExtensions \
+            --//Telegram:disableStripping \
+            --features=swift.use_global_module_cache \
+            --features=swift.cacheable_swiftmodules \
+            --features=swift.emit_swiftsourceinfo \
+            --features=-swift.debug_prefix_map \
+            --features=oso_prefix_is_pwd \
+            --features=debug_prefix_map_pwd_is_dot \
+            --remote_cache=grpc://127.0.0.1:9092 \
+            --remote_cache_async \
+            --experimental_remote_downloader=grpc://127.0.0.1:9092 \
+            --experimental_remote_downloader_local_fallback \
+            --jobs=2 --local_resources=memory=4096 --local_resources=cpu=2 \
+            --@build_bazel_rules_swift//swift:copt=-j --@build_bazel_rules_swift//swift:copt=2
+
+      - name: Warm iOS Device Release cache (arm64)
+        if: env.WARM_MODE == 'release_arm64' || env.WARM_MODE == 'both'
+        run: |
+          set -euo pipefail
+          export DEVELOPER_DIR="${DEVELOPER_DIR:-$(xcode-select -p)}"
+          build_number="$(python3 build-system/ci/versioning.py)"
+          xcode_details="$(xcodebuild -version)"
+          xcode_number="$(printf '%s\n' "$xcode_details" | sed -n 's/^Xcode //p')"
+          xcode_build="$(printf '%s\n' "$xcode_details" | sed -n 's/^Build version //p')"
+          xcode_selector="$xcode_number"
+          [[ "$xcode_number" == *.*.* ]] || xcode_selector="$xcode_number.0"
+          xcode_selector="$xcode_selector.$xcode_build"
+
+          "$BAZEL_PATH" --nohome_rc --host_jvm_args=-Xmx1536m build //Telegram:Reza \
+            --ios_signing_cert_name=- --xcode_version="$xcode_selector" \
+            --action_env="XCODE_VERSION_OVERRIDE=$DEVELOPER_DIR" \
+            --define="buildNumber=$build_number" \
+            -c opt --ios_multi_cpus=arm64 \
+            --watchos_cpus=armv7k,arm64_32 --apple_generate_dsym --output_groups=+dsyms \
+            --features=swift.use_global_module_cache --features=swift.opt_uses_wmo \
+            --features=swift.opt_uses_osize --@rules_rust//rust/settings:lto=fat \
+            --features=dead_strip --objc_enable_binary_stripping \
+            --remote_cache=grpc://127.0.0.1:9092 \
+            --remote_cache_async \
+            --experimental_remote_downloader=grpc://127.0.0.1:9092 \
+            --experimental_remote_downloader_local_fallback \
+            --jobs=2 --local_resources=memory=4096 --local_resources=cpu=2 \
+            --@build_bazel_rules_swift//swift:copt=-num-threads --@build_bazel_rules_swift//swift:copt=2 \
+            --//Telegram:disableExtensions=false --//Reza/RGAppGroupIdentifier:sandboxOnly=false \
+            --//Reza/RGSimpleSettings:mediaLoadingExperimentDefault=true
+
+      - name: Flush and stop bazel-remote (report R2 stats)
+        if: always()
+        run: |
+          set -euo pipefail
+          if status_json="$(curl -sf http://127.0.0.1:8080/status 2>/dev/null)"; then
+            {
+              echo "### Bazel Remote Cache Status"
+              echo '```json'
+              echo "$status_json"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "$status_json"
+          fi
+          if [[ -f build-input/bazel-remote.pid ]]; then
+            pid="$(cat build-input/bazel-remote.pid)"
+            if kill -0 "$pid" 2>/dev/null; then
+              kill -TERM "$pid" || true
+              # Give bazel-remote time to flush queued S3/R2 writes gracefully.
+              for _ in $(seq 1 60); do
+                kill -0 "$pid" 2>/dev/null || break
+                sleep 1
+              done
+            fi
+          fi
+
+      - name: Clean temporary configuration
+        if: always()
+        run: rm -rf build-input/ci build-input/configuration-repository build-input/bazel-remote.pid

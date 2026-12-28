@@ -47,6 +47,15 @@ def build(args):
             script = script.replace('build_for ios64sim-cross x86_64 SIM', 'build_for darwin64-x86_64-cc x86_64 SIM')
             sdk = subprocess.check_output(['xcrun', '--sdk', 'macosx', '--show-sdk-path'], text=True).strip()
             script = script.replace(configure, configure + ' "-isysroot ' + sdk + '"')
+        elif args.cpu == 'ios_sim_arm64':
+            arch = 'arm64'
+            patch_path = source / args.configuration_patch.name
+            patch_text = patch_path.read_text()
+            old_flags = '-arch x86_64 -DOPENSSL_NO_ASM -mios-version-min=8.0.0'
+            if old_flags not in patch_text:
+                raise ValueError('Upstream OpenSSL config patch changed; review ios_sim_arm64 flags')
+            patch_path.write_text(patch_text.replace(old_flags, '-target arm64-apple-ios15.0-simulator -DOPENSSL_NO_ASM'))
+            script = script.replace('build_for ios64-cross arm64 IOS', 'build_for ios64sim-cross arm64 SIM')
         else:
             arch = {'ios_arm64': 'arm64', 'ios_armv7': 'armv7', 'ios_x86_64': 'x86_64'}.get(args.cpu)
             if not arch:
