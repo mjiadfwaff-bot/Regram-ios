@@ -251,7 +251,9 @@ public final class AuthorizationSequenceSplashController: ViewController {
     public override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.addControllerIfNeeded()
-        self.layoutMixLinkNodeButton(layout: layout)
+        if let layout = self.validLayout {
+            self.layoutMixLinkNodeButton(layout: layout)
+        }
         self.controller.viewWillAppear(false)
     }
     
